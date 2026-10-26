@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -351,6 +350,37 @@ az account show --query '{subscription:name, subscriptionId:id, tenantId:tenantI
 # Fail before deployment if the expected production resource group is inaccessible.
 az group show --name rg-sbt-production --query '{name:name, location:location}' --output table
 ''')
+
+                        // Reuse the same Docker Hub credential already used to push images.
+                        // Configure pull access on the two application apps only; never touch the database app.
+                        withCredentials([
+                            usernamePassword(
+                                credentialsId: 'dockerhub-creds',
+                                usernameVariable: 'DOCKERHUB_USER',
+                                passwordVariable: 'DOCKERHUB_TOKEN'
+                            )
+                        ]) {
+                            sh(label: 'Configure Docker Hub pull credentials', script: '''#!/usr/bin/env bash
+set -euo pipefail
+set +x
+
+az containerapp registry set \
+  --name sbt-backend \
+  --resource-group rg-sbt-production \
+  --server docker.io \
+  --username "$DOCKERHUB_USER" \
+  --password "$DOCKERHUB_TOKEN" \
+  --output none
+
+az containerapp registry set \
+  --name sbt-frontend \
+  --resource-group rg-sbt-production \
+  --server docker.io \
+  --username "$DOCKERHUB_USER" \
+  --password "$DOCKERHUB_TOKEN" \
+  --output none
+''')
+                        }
 
                         // Deploy backend first. This stage never updates sbt-database.
                         sh(label: 'Deploy backend image', script: """#!/usr/bin/env bash
