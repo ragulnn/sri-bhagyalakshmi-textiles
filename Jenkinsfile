@@ -15,7 +15,6 @@ pipeline {
         DOCKERHUB_REPO = 'ragdocker812/sri-bhagyalakshmi-textiles'
         // Configure this in Jenkins (Manage Jenkins -> System -> Global properties).
         // Use the subscription ID that contains rg-sbt-production.
-        AZURE_SUBSCRIPTION_ID = ''
     }
 
     stages {
