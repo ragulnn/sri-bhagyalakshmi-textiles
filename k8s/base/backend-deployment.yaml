@@ -1,0 +1,99 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: sbt-textiles
+  labels:
+    app: backend
+    app.kubernetes.io/name: sbt-backend
+    app.kubernetes.io/part-of: sri-bhagyalakshmi-textiles
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: backend
+
+  template:
+    metadata:
+      labels:
+        app: backend
+        app.kubernetes.io/name: sbt-backend
+
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-credentials
+
+      containers:
+        - name: backend
+          image: ragdocker812/sri-bhagyalakshmi-textiles:backend-51
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 3000
+              protocol: TCP
+
+          env:
+            - name: NODE_ENV
+              value: "production"
+
+            - name: PORT
+              value: "3000"
+
+            - name: DATA_DIR
+              value: /data
+
+            - name: TRUST_PROXY
+              value: "1"
+
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: postgres-password
+
+            - name: DATABASE_URL
+              value: "postgres://textiles_user:$(POSTGRES_PASSWORD)@postgres:5432/textiles"
+
+            - name: ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: backend-secret
+                  key: admin-password
+
+          volumeMounts:
+            - name: backend-data
+              mountPath: /data
+
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+
+      volumes:
+        - name: backend-data
+          emptyDir: {}

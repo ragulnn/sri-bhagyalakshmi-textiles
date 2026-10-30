@@ -1,0 +1,67 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend
+  namespace: sbt-textiles
+  labels:
+    app: frontend
+    app.kubernetes.io/name: sbt-frontend
+    app.kubernetes.io/part-of: sri-bhagyalakshmi-textiles
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: frontend
+
+  template:
+    metadata:
+      labels:
+        app: frontend
+        app.kubernetes.io/name: sbt-frontend
+
+    spec:
+      imagePullSecrets:
+        - name: dockerhub-credentials
+
+      containers:
+        - name: frontend
+          image: ragdocker812/sri-bhagyalakshmi-textiles:frontend-51
+          imagePullPolicy: Always
+
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+
+          env:
+            - name: BACKEND_URL
+              value: "http://backend:3000"
+
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
