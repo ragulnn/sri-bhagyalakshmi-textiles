@@ -10,7 +10,7 @@ metadata:
     app.kubernetes.io/part-of: sri-bhagyalakshmi-textiles
 
 spec:
-  replicas: 2
+  replicas: 1
 
   selector:
     matchLabels:
