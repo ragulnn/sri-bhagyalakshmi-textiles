@@ -14,6 +14,6 @@ spec:
         - name: backend
           env:
             - name: AZURE_STORAGE_ACCOUNT
-              value: "abtaks"
+              value: "sbtaks"
             - name: AZURE_STORAGE_CONTAINER
               value: "product-images"
