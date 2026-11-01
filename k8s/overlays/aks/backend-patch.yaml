@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: sbt-textiles
+spec:
+  template:
+    metadata:
+      labels:
+        azure.workload.identity/use: "true"
+    spec:
+      serviceAccountName: sbt-backend-sa
+      containers:
+        - name: backend
+          env:
+            - name: AZURE_STORAGE_ACCOUNT
+              value: "abtaks"
+            - name: AZURE_STORAGE_CONTAINER
+              value: "product-images"
