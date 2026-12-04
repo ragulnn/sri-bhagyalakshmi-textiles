@@ -1,4 +1,7 @@
-pipeline {
+pipeline {   
+    tools {
+        nodejs 'Node20'
+    }
     agent any
 
     options {
