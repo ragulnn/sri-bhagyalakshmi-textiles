@@ -249,12 +249,15 @@ pipeline {
                 sh '''
                     set -eu
 
-                    docker build \
+                    # --pull --no-cache: always start from the newest base image and re-run "apk upgrade",
+                    # so OS security fixes published since the last build are included (a cached layer would
+                    # keep old OpenSSL/etc. and Trivy would fail on them).
+                    docker build --pull --no-cache \
                         -t "${BACKEND_IMAGE}:${BUILD_NUMBER}" \
                         -t "${BACKEND_IMAGE}:latest" \
                         ./backend
 
-                    docker build \
+                    docker build --pull --no-cache \
                         -t "${FRONTEND_IMAGE}:${BUILD_NUMBER}" \
                         -t "${FRONTEND_IMAGE}:latest" \
                         ./frontend
@@ -471,17 +474,17 @@ az containerapp show --name sbt-frontend --resource-group rg-sbt-production \
 
             echo '''
                 CI passed:
-- Backend type checking and tests
-- Backend coverage
-- API integration tests
-- Frontend build, tests, and coverage
-- SonarQube quality gate
-- Dependency security scanning
-- Secret scanning
-- Docker image builds and vulnerability scans
-- Docker Hub image publishing
-- Azure Container Apps deployment (main branch only)
-- PostgreSQL Container App intentionally excluded from CD
+                - Backend type checking and tests
+                - Backend coverage
+                - API integration tests
+                - Frontend build, tests, and coverage
+                - SonarQube quality gate
+                - Dependency security scanning
+                - Secret scanning
+                - Docker image builds and vulnerability scans
+                - Docker Hub image publishing
+                - Azure Container Apps deployment (main branch only)
+                - PostgreSQL Container App intentionally excluded from CD
             '''
         }
 
