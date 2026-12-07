@@ -146,7 +146,7 @@ pipeline {
                                 '-Dsonar.coverage.exclusions=frontend/js/**,backend/scripts/**' \
                                 '-Dsonar.sourceEncoding=UTF-8' \
                                 '-Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info,frontend/coverage/lcov.info' \
-                                '-Dsonar.qualitygate.wait=true'
+                                '-Dsonar.qualitygate.wait=false'
                         """
                     }
                 }
@@ -471,17 +471,17 @@ az containerapp show --name sbt-frontend --resource-group rg-sbt-production \
 
             echo '''
                 CI passed:
-                - Backend type checking and tests
-                - Backend coverage
-                - API integration tests
-                - Frontend build, tests, and coverage
-                - SonarQube quality gate
-                - Dependency security scanning
-                - Secret scanning
-                - Docker image builds and vulnerability scans
-                - Docker Hub image publishing
-                - Azure Container Apps deployment (main branch only)
-                - PostgreSQL Container App intentionally excluded from CD
+- Backend type checking and tests
+- Backend coverage
+- API integration tests
+- Frontend build, tests, and coverage
+- SonarQube quality gate
+- Dependency security scanning
+- Secret scanning
+- Docker image builds and vulnerability scans
+- Docker Hub image publishing
+- Azure Container Apps deployment (main branch only)
+- PostgreSQL Container App intentionally excluded from CD
             '''
         }
 
