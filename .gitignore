@@ -6,6 +6,13 @@ coverage/
 .DS_Store
 *.log
 
+# SSH keys
+ragul
+ragul.pub
+*.pem
+id_rsa
+id_ed25519
+
 # Environment files and local secrets
 .env*
 !.env.example
