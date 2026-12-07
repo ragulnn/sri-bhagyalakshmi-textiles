@@ -1,0 +1,16 @@
+# Secret-scanning configuration used by the Jenkins "Gitleaks Secret Scanning" stage.
+#
+# IMPORTANT: `useDefault = true` is what switches gitleaks' built-in detection rules on.
+# Without it, a config file that only contains an [allowlist] has NO rules at all, and the scan
+# silently passes while checking nothing.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow synthetic credentials that exist only inside automated tests"
+paths = [
+    '''backend/tests/auth-routes\.test\.ts''',
+    '''backend/tests/webhooks\.test\.ts''',
+    # Generated, git-ignored output (c8 coverage embeds the tests' source, including their fake secrets)
+    '''(^|/)(node_modules|coverage|dist)/'''
+]

@@ -1,0 +1,31 @@
+{
+  "name": "sri-bhagyalakshmi-textiles-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx server.ts --prod",
+    "dev": "tsx watch server.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:integration": "node --test tests/integration.test.mjs",
+    "audit:verify": "tsx scripts/verify-audit.ts",
+    "migrate": "tsx scripts/migrate.ts",
+    "seed:storefront": "tsx scripts/seed-storefront.ts"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.13.0",
+    "@azure/storage-blob": "^12.34.0",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "pg": "^8.16.3",
+    "tsx": "^4.21.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/pg": "^8.15.5",
+    "c8": "^12.0.0",
+    "typescript": "^7.0.2"
+  }
+}

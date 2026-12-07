@@ -1,0 +1,20 @@
+
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+
+# Environment files and local secrets
+.env*
+!.env.example
+
+# Root-level shop runtime data and uploaded photos
+/data/
+
+# Local Kubernetes development secrets
+/k8s/local-secrets/
+
+/k8s/overlays/local/postgres-password
+/k8s/overlays/local/admin-password
