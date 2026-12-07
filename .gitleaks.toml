@@ -14,3 +14,10 @@ paths = [
     # Generated, git-ignored output (c8 coverage embeds the tests' source, including their fake secrets)
     '''(^|/)(node_modules|coverage|dist)/'''
 ]
+# Public identifiers that look like keys but grant nothing. Matched by exact value (not by file), so a real
+# secret added to the same file would still be reported.
+regexes = [
+    # Azure Workload Identity client ID of the backend's managed identity (k8s/overlays/aks/service-account.yaml).
+    # It is an identifier, like a username: it cannot sign in without the federated trust set up in Azure.
+    '''6ddf3b85-301c-40b3-b671-df302f07176d'''
+]
