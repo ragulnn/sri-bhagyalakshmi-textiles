@@ -86,8 +86,11 @@ The 8 starter designs and 5 collections shown on a brand-new site are also kept 
 cd backend
 npm run migrate            # create the tables
 npm run seed:storefront    # insert the starter catalogue; does nothing if a catalogue already exists
-# add --force to replace the stored catalogue with the starter one
+# add --force to replace the stored catalogue with the starter one (this overwrites the admin's real catalogue)
 ```
+
+**Do not seed first if the owner's catalogue is still in a browser from an older version.** The page offers a one-time move of that catalogue into the database only while the database catalogue is empty; once the starter catalogue is stored, the old browser copy is discarded. Open the admin portal and accept the move first, or skip seeding.
+
 
 ## Persistent data
 

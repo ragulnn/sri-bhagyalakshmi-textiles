@@ -1,3 +1,4 @@
+/* global DEFAULT_SAREES */
 /* ---------------------------------------------------------------------------------------------
  * Event wiring (Content-Security-Policy friendly).
  * The page forbids inline event-handler attributes, so templates describe a click with data
@@ -8,7 +9,7 @@
  * element can have several handlers (e.g. mousemove and click) with different arguments.
  * ------------------------------------------------------------------------------------------- */
 function act(type, name, args, flags) {
-  let attrs = `data-on-${type}="${name}"`;
+  let attrs = `data-on-${type}="${escapeHtml(name)}"`;
   if (args && args.length) attrs += ` data-args-${type}="${escapeHtml(JSON.stringify(args))}"`;
   if (flags && flags.stop) attrs += ` data-stop-${type}="1"`;
   if (flags && flags.prevent) attrs += ` data-prevent-${type}="1"`;
@@ -42,163 +43,8 @@ const RING_COLOURS = [
  }
  ];
 
- const DEFAULT_SAREES = [
- {
- id: 'sbt-kc-01',
- title: 'Sindoor Bridal Temple Korvai',
- cluster: 'Kanchipuram',
- price: 24800,
- sareeId: 'SBT-KC-2026-4101',
- weave: '3-Ply Mulberry Pattu • Silver-Gold Zari',
- defaultRingColour: 1,
- featured: true,
- badge: 'Master Loom Signature',
- image: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #8B1E24 0%, #581016 60%, #C69338 100%)',
- swatches: [
- { name: 'Sindoor Crimson', hex: '#8E1B20' },
- { name: 'Temple Gold', hex: '#D4A838' },
- { name: 'Deep Maroon', hex: '#4E0D12' }
- ]
- },
- {
- id: 'sbt-el-02',
- title: 'Elampillai Swarna Rekha Soft Pattu',
- cluster: 'Elampillai',
- price: 11900,
- sareeId: 'SBT-EL-2026-4108',
- weave: '2-Ply Mulberry Pattu • Tissue Zari Buttas',
- defaultRingColour: 0,
- featured: true,
- badge: 'Elampillai Guild',
- image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #D9A441 0%, #9E6B16 62%, #F1D384 100%)',
- swatches: [
- { name: 'Champagne Gold', hex: '#DFBA5E' },
- { name: 'Turmeric Yellow', hex: '#C88A1E' },
- { name: 'Kumkum Red', hex: '#9E2228' }
- ]
- },
- {
- id: 'sbt-kc-03',
- title: 'Mayil Chakram Emerald & Zari Pattu',
- cluster: 'Kanchipuram',
- price: 21500,
- sareeId: 'SBT-KC-2026-4115',
- weave: '3-Ply Mulberry Pattu • Jacquard Peacock Medallions',
- defaultRingColour: 2,
- featured: true,
- badge: 'Heirloom Edition',
- image: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #14533C 0%, #0D3526 62%, #D4A94E 100%)',
- swatches: [
- { name: 'Peacock Emerald', hex: '#14533C' },
- { name: 'Antique Zari', hex: '#C69A32' },
- { name: 'Rani Pink', hex: '#A61C4C' }
- ]
- },
- {
- id: 'sbt-dh-04',
- title: 'Dharmavaram Bridal Amber & Wine',
- cluster: 'Dharmavaram',
- price: 17400,
- sareeId: 'SBT-DH-2026-4122',
- weave: 'Heavy Bridal Pattu • Broad Contrast Border',
- defaultRingColour: 3,
- featured: true,
- badge: 'Muhurtham Pick',
- image: 'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #A61C4C 0%, #5A1426 62%, #D4A838 100%)',
- swatches: [
- { name: 'Saffron Amber', hex: '#C96A1B' },
- { name: 'Mulberry Wine', hex: '#5A1426' },
- { name: 'Pure Gold', hex: '#D4A838' }
- ]
- },
- {
- id: 'sbt-gd-05',
- title: 'Gadwal Kuttu Ivory & Sindoor Border',
- cluster: 'Gadwal',
- price: 15800,
- sareeId: 'SBT-GD-2026-4130',
- weave: 'Sico-Silk Body • Pure Kanchi Silk Kuttu Border',
- defaultRingColour: 1,
- featured: true,
- badge: 'Kuttu Interlock',
- image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #9E2228 0%, #5B1218 60%, #D9A441 100%)',
- swatches: [
- { name: 'Raw Tussar Ivory', hex: '#EFE5D1' },
- { name: 'Sindoor Red', hex: '#8B1A20' },
- { name: 'Burnished Gold', hex: '#B88924' }
- ]
- },
- {
- id: 'sbt-el-06',
- title: 'Elampillai Neelambari Midnight Zari',
- cluster: 'Elampillai',
- price: 13200,
- sareeId: 'SBT-EL-2026-4139',
- weave: '2-Ply Mulberry Pattu • Silver-Gold Floral Jaal',
- defaultRingColour: 0,
- featured: true,
- badge: 'Evening Reception',
- image: 'https://images.unsplash.com/photo-1583391733981-8b530b760347?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #1B2845 0%, #0E172A 60%, #D4A838 100%)',
- swatches: [
- { name: 'Neelambari Indigo', hex: '#1B2845' },
- { name: 'Zari Gold', hex: '#D4A838' },
- { name: 'Lotus Rose', hex: '#B5385A' }
- ]
- },
- {
- id: 'sbt-kc-07',
- title: 'Kanchipuram Vairaoosi Lotus Pink',
- cluster: 'Kanchipuram',
- price: 23200,
- sareeId: 'SBT-KC-2026-4144',
- weave: '3-Ply Mulberry Pattu • Needle-Fine Zari Stripes',
- defaultRingColour: 3,
- featured: true,
- badge: 'Vairaoosi Craft',
- image: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #C23B67 0%, #7C1B3D 62%, #E8C068 100%)',
- swatches: [
- { name: 'Lotus Pink', hex: '#C23B67' },
- { name: 'Mustard Gold', hex: '#C79628' },
- { name: 'Forest Green', hex: '#1B4D38' }
- ]
- },
- {
- id: 'sbt-ct-08',
- title: 'Chettinad & Salem Korvai Cotton',
- cluster: 'Cotton',
- price: 4850,
- sareeId: 'SBT-CT-2026-4160',
- weave: '100s Combed Cotton • Temple Zari Border',
- defaultRingColour: 2,
- featured: true,
- badge: 'Pure Cotton',
- image: 'https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=900&q=85',
- fallbackImage: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&w=900&q=85',
- fallbackGrad: 'linear-gradient(145deg, #1E5641 0%, #103225 60%, #D4A838 100%)',
- swatches: [
- { name: 'Peacock Teal', hex: '#14533C' },
- { name: 'Kumkum Border', hex: '#8E1B20' },
- { name: 'Ochre Gold', hex: '#D4A838' }
- ]
- }
- ];
+ /* DEFAULT_SAREES (the starter catalogue) is defined in js/default-catalogue.js, loaded before this file. */
 
- // What the browser keeps: only the bag and wishlist of a visitor who has not signed in yet, and the sign-in token.
- // Everything else (catalogue, collections, customers, contact details, admin controls) lives in the database.
  const STORAGE_KEYS = {
  CART: 'sbt_unified_cart_v1',
  WISHLIST: 'sbt_unified_wishlist_v1',
@@ -256,6 +102,9 @@ const RING_COLOURS = [
  return {
  ...s,
  sareeId: sid,
+ title: typeof s.title === 'string' && s.title ? s.title : 'Untitled',
+ cluster: typeof s.cluster === 'string' ? s.cluster : '',
+ weave: typeof s.weave === 'string' ? s.weave : '',
  images,
  image: primary,
  featured: s.featured !== false,
@@ -329,7 +178,6 @@ const RING_COLOURS = [
  let catalogueTimer = null;
  const catalogueSnapshot = () => JSON.stringify({ sarees: state.sarees, collections: state.collections });
 
- // Saves the catalogue to the database a moment after the admin stops editing. Nothing is sent for visitors.
  function scheduleCatalogueSync() {
  if (!state.adminToken || !state.catalogueReady) return;
  if (catalogueSnapshot() === lastCatalogueSnap) return;
@@ -394,7 +242,6 @@ const RING_COLOURS = [
  state.serverCatalogueEmpty = true;
  }
  lastCatalogueSnap = catalogueSnapshot();
- // Only now may the admin's edits be saved, so a failed load can never overwrite the database with the starter catalogue.
  state.catalogueReady = true;
  }
  } catch (err) { /* the page shows the starter catalogue; nothing is saved until the catalogue has loaded */ }
@@ -496,12 +343,12 @@ const RING_COLOURS = [
  const el = document.getElementById(id);
  if (!el) return;
  el.textContent = email;
- el.href = 'mailto:' + email;
+ el.href = safeUrl('mailto:' + email, { link: true, fallback: '#' });
  });
  }
 
  function isValidEmail(v) {
- return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+ return isEmailLike(String(v || '').trim(), 2);
  }
 
  // Accepts Indian mobile (10 digits / +91) or international with country code
@@ -513,9 +360,37 @@ const RING_COLOURS = [
  return false;
  }
 
- // Escapes text before it is placed into innerHTML. Use for anything a person typed or an admin entered.
  function escapeHtml(value) {
  return String(value ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+ }
+
+ // URL allowlist for anything placed in src= / href= or assigned to .src / .href. Escaping stops a value
+ // breaking out of its attribute; this stops a value that stays inside it from being a script-running
+ // URL scheme or a data: HTML document. Allowed: http(s), same-origin paths, mailto:/tel: (links only),
+ // and data:image/<raster> or blob: (images only). Anything else becomes `fallback`.
+ function safeUrl(value, opts) {
+ const o = opts || {};
+ const fallback = o.fallback === undefined ? '' : o.fallback;
+ const v = String(value ?? '').trim();
+ if (!v) return fallback;
+ if (/[\u0000-\u001f\u007f]/.test(v)) return fallback; // control chars are used to smuggle "java\tscript:"
+ if (o.image && (/^blob:/i.test(v) || /^data:image\/(?:png|jpe?g|gif|webp|avif);base64,[a-z0-9+/=]+$/i.test(v))) return v;
+ if (o.link && /^(?:mailto|tel):[^\s<>"'`]*$/i.test(v)) return v;
+ if (v.startsWith('//')) return fallback; // protocol-relative: leaves the origin without saying so
+ try {
+ const u = new URL(v, window.location.origin);
+ if (u.protocol === 'https:' || u.protocol === 'http:') return v;
+ } catch (_) { /* not a URL */ }
+ return fallback;
+ }
+ // Escaped + allowlisted, ready to drop inside src="..." (images).
+ function attrImg(value) { return escapeHtml(safeUrl(value, { image: true })); }
+ // Escaped + allowlisted, ready to drop inside href="..." (links).
+ function attrLink(value) { return escapeHtml(safeUrl(value, { link: true, fallback: '#' })); }
+ // CSS colour values placed in style="..." (hex, rgb()/hsl() or a plain colour name only).
+ function safeColor(value, fallback) {
+ const v = String(value ?? '').trim();
+ return /^(?:#[0-9a-f]{3,8}|[a-z]{3,20}|(?:rgb|hsl)a?\([\d\s.,%/]+\))$/i.test(v) ? v : (fallback || 'transparent');
  }
 
  function showToast(title, subtitle = '', tone = 'gold') {
@@ -623,6 +498,24 @@ const RING_COLOURS = [
  let ringDragging = false;
  let ringIsDragGesture = false;
  let ringPointerId = null;
+
+/* Lets other scripts (the search overlay) cancel a hero-ring drag that is in progress. */
+function resetRingDragState() {
+  ringDragging = false;
+  ringIsDragGesture = false;
+  ringPointerId = null;
+}
+
+/* Simple email format check written without a regular expression, so its running time is always linear.
+   `minTld` is the least number of characters required after the last dot of the domain. */
+function isEmailLike(value, minTld = 1) {
+  if (/\s/.test(value)) return false;
+  const at = value.indexOf('@');
+  if (at < 1 || at !== value.lastIndexOf('@')) return false;
+  const domain = value.slice(at + 1);
+  const dot = domain.indexOf('.', 1);
+  return dot !== -1 && domain.length - dot - 1 >= minTld;
+}
  let ringLastX = 0;
  let ringLastMoveTime = 0;
  let ringAccumMove = 0;
@@ -687,11 +580,11 @@ const RING_COLOURS = [
 
  slot.innerHTML = `
  <div class="ring-card-glass relative w-[166px] sm:w-[205px] lg:w-[228px] h-[226px] sm:h-[278px] lg:h-[310px] rounded-[22px] p-1.5 flex flex-col justify-between overflow-hidden group">
- <div class="relative w-full h-full rounded-[17px] overflow-hidden" style="background:${saree.fallbackGrad || '#581016'}">
+ <div class="relative w-full h-full rounded-[17px] overflow-hidden" style="background:${escapeHtml(saree.fallbackGrad || '#581016')}">
  <img
- src="${startSrc}"
+ src="${attrImg(startSrc)}"
  ${act('error', 'imgFallback', [saree.fallbackImage || saree.image])}
- alt="${saree.title}"
+ alt="${escapeHtml(saree.title)}"
  draggable="false"
  class="ring-main-img w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
  style="${useTint ? `filter:${tint.filter}` : ''}"
@@ -700,7 +593,7 @@ const RING_COLOURS = [
 
  <div class="ring-art-swap">
  <img
- src="${startSrc}"
+ src="${attrImg(startSrc)}"
  ${act('error', 'imgFallback', [saree.fallbackImage || saree.image])}
  alt=""
  draggable="false"
@@ -712,7 +605,7 @@ const RING_COLOURS = [
  <!-- Top Glass Cluster Tag -->
  <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between pointer-events-none">
  <span class="px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md border border-black/10 text-[9.5px] font-mono uppercase tracking-wider text-black font-semibold shadow-2xs">
- ${saree.cluster}
+ ${escapeHtml(saree.cluster)}
  </span>
  <span class="w-6 h-6 rounded-full bg-white/85 backdrop-blur-md border border-black/10 flex items-center justify-center text-[10px] text-sindoor-700 font-bold">
  ✦
@@ -721,7 +614,7 @@ const RING_COLOURS = [
 
  <!-- Bottom Frosted Glass Price & Title Caption -->
  <div class="absolute bottom-2 left-2 right-2 px-3 py-2 rounded-xl bg-white/90 backdrop-blur-md border border-black/10 text-left pointer-events-none shadow-sm">
- <p class="font-serif text-sm sm:text-base font-bold text-black leading-tight truncate">${saree.title}</p>
+ <p class="font-serif text-sm sm:text-base font-bold text-black leading-tight truncate">${escapeHtml(saree.title)}</p>
  <div class="flex items-center justify-between mt-0.5">
  <span class="text-[11px] font-bold text-black">${formatINR(saree.price)}</span>
  <span class="text-[9.5px] font-mono uppercase tracking-wider text-neutral-500">Inspect</span>
@@ -863,9 +756,9 @@ const RING_COLOURS = [
  const match = RING_COLOURS.find((c) => c.hex.toLowerCase() === h);
  if (match) return match;
  // crude hue buckets
- const r = parseInt(h.slice(1, 3), 16) || 0;
- const g = parseInt(h.slice(3, 5), 16) || 0;
- const b = parseInt(h.slice(5, 7), 16) || 0;
+ const r = Number.parseInt(h.slice(1, 3), 16) || 0;
+ const g = Number.parseInt(h.slice(3, 5), 16) || 0;
+ const b = Number.parseInt(h.slice(5, 7), 16) || 0;
  if (r > 140 && g > 100 && b < 100) return RING_COLOURS[0]; // gold
  if (g > r && g > b) return RING_COLOURS[2]; // green
  if (r > 120 && b > 80) return RING_COLOURS[3]; // rose
@@ -893,11 +786,11 @@ const RING_COLOURS = [
  <button
  type="button"
  ${unavailable ? act('click', 'showToast', ['Colour unavailable', (c.name || '') + ' is currently out of stock.', 'sindoor']) : act('click', 'selectHeroRingColour', [r])}
- style="background-color:${c.hex || '#888'}"
+ style="background-color:${escapeHtml(safeColor(c.hex, '#888'))}"
  role="radio"
- aria-label="${c.name}${unavailable ? ' (unavailable)' : ''}"
+ aria-label="${escapeHtml(c.name)}${unavailable ? ' (unavailable)' : ''}"
  aria-checked="${active}"
- title="${c.name}${unavailable ? ' — unavailable' : ''}"
+ title="${escapeHtml(c.name)}${unavailable ? ' — unavailable' : ''}"
  class="ring-swatch w-7 h-7 rounded-full border-2 shadow-md relative ${unavailable ? 'opacity-40 cursor-not-allowed border-neutral-300' : 'border-white'} ${active && !unavailable ? 'scale-110' : ''}"
  >
  ${unavailable ? '<span class="absolute inset-0 flex items-center justify-center text-[9px] text-white font-bold" style="text-shadow:0 1px 2px #000">✕</span>' : ''}
@@ -928,17 +821,17 @@ const RING_COLOURS = [
  if (hasPhotos) {
  const nextSrc = sw.images[0];
  if (reducedMotion) {
- node.img.src = nextSrc;
+ node.img.src = safeUrl(nextSrc, { image: true });
  node.img.style.filter = 'none';
  node.sheen.style.background = 'transparent';
  return;
  }
- node.swapImg.src = nextSrc;
+ node.swapImg.src = safeUrl(nextSrc, { image: true });
  node.swapImg.style.filter = 'none';
  node.swapSheen.style.background = 'transparent';
  node.swapLayer.classList.add('active');
  setTimeout(() => {
- node.img.src = nextSrc;
+ node.img.src = safeUrl(nextSrc, { image: true });
  node.img.style.filter = 'none';
  node.sheen.style.background = 'transparent';
  node.swapLayer.classList.remove('active');
@@ -1001,7 +894,7 @@ const RING_COLOURS = [
 
  const img = document.createElement('img');
  const flySw = (getSareeSwatches(node.saree)[node.colourIdx]) || {};
- img.src = (flySw.images && flySw.images[0]) || node.saree.image;
+ img.src = safeUrl((flySw.images && flySw.images[0]) || node.saree.image, { image: true });
  img.style.filter = (flySw.images && flySw.images[0]) ? 'none' : (findRingFilterForHex(flySw.hex).filter || 'none');
  img.className = 'w-full h-full object-cover';
  fly.appendChild(img);
@@ -1305,7 +1198,7 @@ const RING_COLOURS = [
  : state.sarees.filter((s) => s.cluster === cat).length;
  const label = cat === 'All' ? `All Sarees (${count})` : `${cat} (${count})`;
  const selected = state.activeCategory === cat ? 'selected' : '';
- return `<option value="${cat}" ${selected}>${label}</option>`;
+ return `<option value="${escapeHtml(cat)}" ${selected}>${escapeHtml(label)}</option>`;
  }).join('');
  bar.innerHTML = `
  <label class="block text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Collection</label>
@@ -1410,9 +1303,9 @@ const RING_COLOURS = [
  <div>
  <div class="relative aspect-[4/4.4] overflow-hidden rounded-t-[24px] bg-neutral-100">
  <img
- src="${saree.image}"
+ src="${attrImg(saree.image)}"
  ${act('error', 'imgFallback', [saree.fallbackImage])}
- alt="${saree.title}"
+ alt="${escapeHtml(saree.title)}"
  ${act('click', 'openSareeModal', [saree.id])}
  class="w-full h-full object-cover cursor-pointer group-hover:scale-105 transition-transform duration-700"
  />
@@ -1420,7 +1313,7 @@ const RING_COLOURS = [
 
  <div class="absolute top-3 left-3 right-3 flex items-center justify-between">
  <span class="px-2.5 py-1 rounded-full bg-white/90 backdrop-blur-md text-[10px] font-mono uppercase tracking-wider text-black font-semibold border border-black/10">
- ${saree.available === false ? 'Unavailable' : saree.cluster}
+ ${saree.available === false ? 'Unavailable' : escapeHtml(saree.cluster)}
  </span>
  <button
  ${act('click', 'toggleWishlist', [saree.id], {stop: true})}
@@ -1434,19 +1327,19 @@ const RING_COLOURS = [
 
  <div class="p-5">
  <div class="text-[11px] font-mono text-neutral-500">
- <span>Saree ID: ${sid}</span>
+ <span>Saree ID: ${escapeHtml(sid)}</span>
  </div>
  <h3
  ${act('click', 'openSareeModal', [saree.id])}
  class="font-serif text-xl font-bold text-black mt-1 cursor-pointer group-hover:text-sindoor-700 transition leading-snug"
  >
- ${saree.title}
+ ${escapeHtml(saree.title)}
  </h3>
- <p class="text-xs text-neutral-600 mt-1 line-clamp-1">${saree.weave}</p>
+ <p class="text-xs text-neutral-600 mt-1 line-clamp-1">${escapeHtml(saree.weave)}</p>
 
  <div class="flex items-center gap-1.5 mt-3">
  ${(saree.swatches || []).map((sw) => `
- <span title="${sw.name}" style="background-color:${sw.hex}" class="w-3.5 h-3.5 rounded-full border border-black/20 shadow-2xs"></span>
+ <span title="${escapeHtml(sw.name)}" style="background-color:${escapeHtml(safeColor(sw.hex, '#888'))}" class="w-3.5 h-3.5 rounded-full border border-black/20 shadow-2xs"></span>
  `).join('')}
  <span class="text-[11px] text-neutral-500 ml-1">${(saree.swatches || []).length} tones</span>
  </div>
@@ -1474,7 +1367,7 @@ const RING_COLOURS = [
  </div>
  ${saree.available === false ? '' : `
  <div class="sbt-product-card-actions px-5 pb-5 -mt-2">
- <button type="button" aria-label="WhatsApp enquiry for ${saree.title}" ${act('click', 'enquireOnWhatsApp', [saree.id], {stop: true})} class="sbt-wa-button w-full py-3 text-sm transition flex items-center justify-center gap-2">
+ <button type="button" aria-label="WhatsApp enquiry for ${escapeHtml(saree.title)}" ${act('click', 'enquireOnWhatsApp', [saree.id], {stop: true})} class="sbt-wa-button w-full py-3 text-sm transition flex items-center justify-center gap-2">
  <svg class="sbt-wa-icon w-4 h-4 shrink-0 text-zari-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.4z"/></svg> WhatsApp Enquiry
  </button>
  </div>`}
@@ -1501,7 +1394,7 @@ const RING_COLOURS = [
  if (!modalGalleryImages.length) return;
  modalGalleryIndex = (i + modalGalleryImages.length) % modalGalleryImages.length;
  const main = document.getElementById('modalMainImage');
- if (main) main.src = modalGalleryImages[modalGalleryIndex];
+ if (main) main.src = safeUrl(modalGalleryImages[modalGalleryIndex], { image: true });
  document.querySelectorAll('.modal-gal-dot').forEach((d, idx) => {
  d.className = idx === modalGalleryIndex
  ? 'modal-gal-dot w-5 h-2 rounded-full bg-zari-400'
@@ -1558,13 +1451,13 @@ const RING_COLOURS = [
  <div class="md:col-span-6 relative min-h-[320px] sm:min-h-[440px] bg-neutral-900">
  <img
  id="modalMainImage"
- src="${gallery[0]}"
+ src="${attrImg(gallery[0])}"
  ${act('error', 'imgFallback', [saree.fallbackImage || gallery[0]])}
- alt="${saree.title}"
+ alt="${escapeHtml(saree.title)}"
  class="w-full h-full object-cover"
  />
  <div class="absolute bottom-4 left-4 px-3.5 py-2 rounded-2xl bg-black/65 backdrop-blur-md border border-white/20 text-white text-xs">
- <span>Saree ID: <strong class="font-mono text-zari-300">${sid}</strong></span>
+ <span>Saree ID: <strong class="font-mono text-zari-300">${escapeHtml(sid)}</strong></span>
  </div>
  ${gallery.length > 1 ? `
  <button type="button" ${act('click', 'modalGalleryNav', [-1])} class="modal-gal-nav absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 text-black font-bold shadow">‹</button>
@@ -1576,7 +1469,7 @@ const RING_COLOURS = [
  <div class="modal-thumb-strip absolute top-4 left-4 right-14 flex gap-1.5 overflow-x-auto pb-1">
  ${gallery.map((src, i) => `
  <button type="button" ${act('click', 'modalGalleryGo', [i])} class="modal-gal-thumb shrink-0 w-12 h-14 rounded-lg overflow-hidden border-2 ${i===0?'border-zari-400':'border-white/30'}">
- <img src="${src}" class="w-full h-full object-cover" alt="" />
+ <img src="${attrImg(src)}" class="w-full h-full object-cover" alt="" />
  </button>
  `).join('')}
  </div>` : ''}
@@ -1585,16 +1478,16 @@ const RING_COLOURS = [
  <div class="md:col-span-6 p-6 sm:p-8 flex flex-col justify-center bg-white">
  <div>
  <div class="text-xs font-mono uppercase tracking-wider text-sindoor-700 font-semibold">
- ${saree.cluster} Collection
+ ${escapeHtml(saree.cluster)} Collection
  </div>
- <h2 class="font-serif text-3xl sm:text-4xl font-bold text-black mt-1.5 leading-tight">${saree.title}</h2>
+ <h2 class="font-serif text-3xl sm:text-4xl font-bold text-black mt-1.5 leading-tight">${escapeHtml(saree.title)}</h2>
  <p class="font-serif text-2xl sm:text-3xl font-bold text-black mt-2">
  ${formatINR(saree.price)}
  </p>
 
  <div class="mt-5">
  <span class="block text-xs font-mono uppercase tracking-wider text-neutral-500 mb-2">
- Loom Colorway: <strong id="selectedSwatchName" class="text-black">${(swatches.find(s => s.available !== false) || swatches[0]).name}</strong>
+ Loom Colorway: <strong id="selectedSwatchName" class="text-black">${escapeHtml((swatches.find(s => s.available !== false) || swatches[0]).name)}</strong>
  </span>
  <div class="flex items-center gap-2.5 flex-wrap">
  ${swatches.map((sw, i) => {
@@ -1604,9 +1497,9 @@ const RING_COLOURS = [
  <button
  type="button"
  ${unavail ? act('click', 'showToast', ['Colour unavailable', (sw.name || '') + ' is out of stock.', 'sindoor']) : act('click', 'selectModalSwatch', [(sw.name || ''), {$: 'this'}])}
- style="background-color:${sw.hex}"
+ style="background-color:${escapeHtml(safeColor(sw.hex, '#888'))}"
  class="modal-swatch-btn w-8 h-8 rounded-full border-2 shadow-md transition relative ${unavail ? 'opacity-40 cursor-not-allowed border-neutral-300' : (isFirstAvail ? 'border-black scale-110' : 'border-neutral-200')}"
- title="${sw.name}${unavail ? ' — unavailable' : ''}"
+ title="${escapeHtml(sw.name)}${unavail ? ' — unavailable' : ''}"
  >
  ${unavail ? '<span class="absolute inset-0 flex items-center justify-center text-[10px] text-white font-bold" style="text-shadow:0 1px 2px #000">✕</span>' : ''}
  </button>`;
@@ -1615,8 +1508,8 @@ const RING_COLOURS = [
  </div>
 
  <div class="mt-6 p-3.5 rounded-2xl bg-neutral-50 border border-black/8 text-xs space-y-1.5 text-neutral-800">
- <div class="flex justify-between"><span class="text-neutral-500">Yarn &amp; Zari:</span><span class="font-semibold text-right ml-3">${saree.weave}</span></div>
- <div class="flex justify-between"><span class="text-neutral-500">Length &amp; Width:</span><span class="font-semibold text-right ml-3">${saree.lengthSpec || '6.25 Meters (Incl. 0.8m Contrast Blouse)'}</span></div>
+ <div class="flex justify-between"><span class="text-neutral-500">Yarn &amp; Zari:</span><span class="font-semibold text-right ml-3">${escapeHtml(saree.weave)}</span></div>
+ <div class="flex justify-between"><span class="text-neutral-500">Length &amp; Width:</span><span class="font-semibold text-right ml-3">${escapeHtml(saree.lengthSpec || '6.25 Meters (Incl. 0.8m Contrast Blouse)')}</span></div>
  <div class="flex justify-between"><span class="text-neutral-500">Care:</span><span class="font-semibold text-right ml-3">Gentle Hand Wash / Dry Clean</span></div>
  </div>
  <div class="mt-6 flex flex-col gap-3 modal-actions">
@@ -1697,7 +1590,6 @@ const RING_COLOURS = [
  `*Approx. quantity:* ${v('wsQty')}`,
  v('wsNote') ? `*Note:* ${v('wsNote')}` : ''
  ].filter((l, i) => l !== '' || i === 1).join('\n');
- // Keep a copy in the database so the owner can follow up from the admin portal (WhatsApp still opens as before).
  fetch('/api/enquiries', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: v('wsName'), business: v('wsBusiness'), city: v('wsCity'), phone: v('wsPhone'), category: v('wsCategory'), quantity: v('wsQty'), note: v('wsNote') }) }).catch(() => {});
  window.open(`https://wa.me/${state.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
  showToast('Opening WhatsApp', 'Sending your wholesale enquiry');
@@ -1707,7 +1599,7 @@ const RING_COLOURS = [
  function setReviewRating(n) {
  state.reviewRating = Math.max(1, Math.min(5, n || 3));
  document.querySelectorAll('.rv-star').forEach((btn) => {
- const v = parseInt(btn.getAttribute('data-star'), 10);
+ const v = Number.parseInt(btn.getAttribute('data-star'), 10);
  btn.classList.toggle('text-zari-400', v <= state.reviewRating);
  btn.classList.toggle('text-neutral-300', v > state.reviewRating);
  });
@@ -1796,7 +1688,7 @@ const RING_COLOURS = [
  modalGalleryIndex = 0;
  // Update main image
  const main = document.getElementById('modalMainImage');
- if (main && gallery[0]) main.src = gallery[0];
+ if (main && gallery[0]) main.src = safeUrl(gallery[0], { image: true });
  // Rebuild thumbs + dots if present
  const leftCol = main ? main.parentElement : null;
  if (!leftCol) return;
@@ -1824,7 +1716,7 @@ const RING_COLOURS = [
  thumbStrip.className = 'modal-thumb-strip absolute top-4 left-4 right-14 flex gap-1.5 overflow-x-auto pb-1';
  thumbStrip.innerHTML = gallery.map((src, i) => `
  <button type="button" ${act('click', 'modalGalleryGo', [i])} class="modal-gal-thumb shrink-0 w-12 h-14 rounded-lg overflow-hidden border-2 ${i===0?'border-zari-400':'border-white/30'}">
- <img src="${src}" class="w-full h-full object-cover" alt="" />
+ <img src="${attrImg(src)}" class="w-full h-full object-cover" alt="" />
  </button>
  `).join('');
  leftCol.appendChild(thumbStrip);
@@ -1931,10 +1823,10 @@ const RING_COLOURS = [
  totalPrice += saree.price * item.qty;
  return `
  <div class="flex gap-3.5 p-3 rounded-2xl bg-white/85 border border-stone-900/8 shadow-2xs">
- <img src="${saree.image}" ${act('error', 'imgFallback', [saree.fallbackImage])} alt="${saree.title}" class="w-16 h-20 rounded-xl object-cover shrink-0" />
+ <img src="${attrImg(saree.image)}" ${act('error', 'imgFallback', [saree.fallbackImage])} alt="${escapeHtml(saree.title)}" class="w-16 h-20 rounded-xl object-cover shrink-0" />
  <div class="flex-1 min-w-0">
- <h4 class="font-serif text-base font-bold text-stone-900 truncate">${saree.title}</h4>
- <p class="text-[11px] text-stone-500">${item.colour || 'Signature'} • <span class="font-mono text-stone-400">Saree ID: ${sid}</span></p>
+ <h4 class="font-serif text-base font-bold text-stone-900 truncate">${escapeHtml(saree.title)}</h4>
+ <p class="text-[11px] text-stone-500">${escapeHtml(item.colour || 'Signature')} • <span class="font-mono text-stone-400">Saree ID: ${escapeHtml(sid)}</span></p>
  <div class="flex items-center justify-between mt-2">
  <span class="text-xs font-bold text-sindoor-800">${formatINR(saree.price * item.qty)}</span>
  <div class="flex items-center gap-2 bg-stone-100 rounded-full px-2 py-0.5 text-xs">
@@ -1972,10 +1864,10 @@ const RING_COLOURS = [
  const sid = getSareeIdentifier(saree);
  return `
  <div class="flex gap-3.5 p-3 rounded-2xl bg-white/85 border border-stone-900/8">
- <img src="${saree.image}" ${act('error', 'imgFallback', [saree.fallbackImage])} alt="${saree.title}" class="w-16 h-20 rounded-xl object-cover shrink-0" />
+ <img src="${attrImg(saree.image)}" ${act('error', 'imgFallback', [saree.fallbackImage])} alt="${escapeHtml(saree.title)}" class="w-16 h-20 rounded-xl object-cover shrink-0" />
  <div class="flex-1 min-w-0">
- <h4 class="font-serif text-base font-bold text-stone-900 truncate">${saree.title}</h4>
- <p class="text-xs font-semibold text-stone-600 mt-0.5">${formatINR(saree.price)} • <span class="font-mono text-[10px] text-stone-400">Saree ID: ${sid}</span></p>
+ <h4 class="font-serif text-base font-bold text-stone-900 truncate">${escapeHtml(saree.title)}</h4>
+ <p class="text-xs font-semibold text-stone-600 mt-0.5">${formatINR(saree.price)} • <span class="font-mono text-[10px] text-stone-400">Saree ID: ${escapeHtml(sid)}</span></p>
  <div class="flex items-center gap-2 mt-2">
  <button ${act('click', 'wishlistMoveToBag', [saree.id])} class="px-3 py-1 rounded-full bg-sindoor-700 text-white text-[11px] font-semibold">Move to Bag</button>
  <button ${act('click', 'toggleWishlist', [saree.id])} class="text-[11px] text-stone-400 hover:text-stone-700">Remove</button>
@@ -2236,10 +2128,10 @@ const RING_COLOURS = [
  ${act('click', 'searchPickSaree', [s.id])}
  class="w-full p-2.5 rounded-2xl hover:bg-tussar-100 flex items-center gap-3.5 text-left transition"
  >
- <img src="${s.image}" ${act('error', 'imgFallback', [s.fallbackImage])} alt="${s.title}" class="w-12 h-14 rounded-xl object-cover shrink-0" loading="lazy" />
+ <img src="${attrImg(s.image)}" ${act('error', 'imgFallback', [s.fallbackImage])} alt="${escapeHtml(s.title)}" class="w-12 h-14 rounded-xl object-cover shrink-0" loading="lazy" />
  <div class="flex-1 min-w-0">
- <p class="font-serif text-base font-bold text-stone-900 truncate">${s.title}</p>
- <p class="text-xs text-stone-500">${s.cluster} • Saree ID: ${sid}</p>
+ <p class="font-serif text-base font-bold text-stone-900 truncate">${escapeHtml(s.title)}</p>
+ <p class="text-xs text-stone-500">${escapeHtml(s.cluster)} • Saree ID: ${escapeHtml(sid)}</p>
  </div>
  <span class="font-serif font-bold text-sm text-sindoor-800">${formatINR(s.price)}</span>
  </button>
@@ -2445,7 +2337,6 @@ const RING_COLOURS = [
  }
  }
 
- /* ------------------------ admin: customers and enquiries (from the database) ------------------------ */
 
  async function loadAdminCustomers() {
  if (!state.adminToken) return;
@@ -2504,7 +2395,6 @@ const RING_COLOURS = [
  }
 
  // -----------------------------------------------------------------------
- // WEAVER ADMIN PORTAL — backend-authenticated password + optional TOTP MFA
 
  function openAdminPortal() {
  const overlay = document.getElementById('adminPortalOverlay');
@@ -2559,9 +2449,9 @@ const RING_COLOURS = [
  await loadAdminCustomers();
  renderAdminDashboard();
  adminInitColourVariants();
- loadAdminMfaStatus();
- loadAdminEnquiries();
- offerLegacyCatalogueImport();
+ void loadAdminMfaStatus();
+ void loadAdminEnquiries();
+ void offerLegacyCatalogueImport();
  }
 
  function openAdminPortal() {
@@ -2572,9 +2462,9 @@ const RING_COLOURS = [
  document.getElementById('adminDashboardContent').classList.remove('hidden');
  renderAdminDashboard();
  adminInitColourVariants();
- loadAdminMfaStatus();
- loadAdminCustomers();
- loadAdminEnquiries();
+ void loadAdminMfaStatus();
+ void loadAdminCustomers();
+ void loadAdminEnquiries();
  } else {
  document.getElementById('adminPinGate').classList.remove('hidden');
  document.getElementById('adminDashboardContent').classList.add('hidden');
@@ -2613,7 +2503,7 @@ const RING_COLOURS = [
  }
  if (!result.token) throw new Error('The server did not return an admin session.');
  state.adminToken = result.token;
- showAdminDashboard();
+ void showAdminDashboard();
  } catch (error) {
  showAdminLoginError(error.message || 'Could not sign in.');
  } finally {
@@ -2631,7 +2521,7 @@ const RING_COLOURS = [
  const result = await adminApi('/admin/login/2fa', { method: 'POST', body: JSON.stringify({ challenge: state.adminChallenge, code }) });
  if (!result.token) throw new Error('The server did not return an admin session.');
  state.adminToken = result.token;
- showAdminDashboard();
+ void showAdminDashboard();
  } catch (error) {
  showAdminLoginError(error.message || 'The authenticator code was rejected.');
  } finally {
@@ -2734,11 +2624,11 @@ const RING_COLOURS = [
  document.getElementById('adminMfaBackupArea').classList.add('hidden');
  document.getElementById('adminMfaBackupCodes').innerHTML = '';
  setAdminMfaMessage('Recovery codes hidden. They cannot be displayed again.');
- loadAdminMfaStatus();
+ void loadAdminMfaStatus();
  }
 
  // Keep old name for any leftover calls.
- function verifyAdminPin(e) { verifyAdminLogin(e); }
+ function verifyAdminPin(e) { void verifyAdminLogin(e); }
 
  function ensureCollections() {
  if (!state.collections || !state.collections.length) {
@@ -2753,13 +2643,13 @@ const RING_COLOURS = [
  if (list) {
  list.innerHTML = state.collections.map((c) => `
  <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-neutral-100 border border-black/10 text-xs font-medium">
- ${c}
+ ${escapeHtml(c)}
  <button type="button" ${act('click', 'adminRemoveCollection', [c])} class="text-neutral-400 hover:text-sindoor-700 text-sm leading-none">×</button>
  </span>
  `).join('');
  }
  if (select) {
- select.innerHTML = state.collections.map((c) => `<option value="${c}">${c}</option>`).join('');
+ select.innerHTML = state.collections.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
  }
  }
 
@@ -2809,7 +2699,7 @@ const RING_COLOURS = [
  wrap.classList.remove('hidden');
  list.innerHTML = adminImageList.map((src, i) => `
  <div class="relative group">
- <img src="${src}" class="h-20 w-16 rounded-lg object-cover border border-black/10" alt="Img ${i+1}" />
+ <img src="${attrImg(src)}" class="h-20 w-16 rounded-lg object-cover border border-black/10" alt="Img ${i+1}" />
  <button type="button" ${act('click', 'adminRemoveImage', [i])} class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-black text-white text-[10px] font-bold leading-none">×</button>
  ${i === 0 ? '<span class="absolute bottom-0.5 left-0.5 px-1 rounded bg-black/70 text-white text-[8px]">Cover</span>' : ''}
  </div>
@@ -2869,26 +2759,27 @@ const RING_COLOURS = [
  const swatches = s.swatches;
  const colourDots = swatches.map((sw) => {
  const unavail = sw.available === false;
- return `<span title="${sw.name}${unavail ? ' (out of stock)' : ''}"
+ return `<span title="${escapeHtml(sw.name)}${unavail ? ' (out of stock)' : ''}"
  class="relative inline-block w-4 h-4 rounded-full border border-black/15 ${unavail ? 'opacity-40' : ''}"
- style="background:${sw.hex || '#888'}">${unavail ? '<span class="absolute inset-0 flex items-center justify-center text-[8px] text-white font-bold">✕</span>' : ''}</span>`;
+ style="background:${escapeHtml(safeColor(sw.hex, '#888'))}">${unavail ? '<span class="absolute inset-0 flex items-center justify-center text-[8px] text-white font-bold">✕</span>' : ''}</span>`;
  }).join('');
- const safeId = String(s.id).replace(/"/g, '');
+ const rawId = String(s.id);
+ const safeId = escapeHtml(rawId); // for attributes; JSON action args below use rawId
  const colourRows = swatches.map((sw, ci) => {
  const unavail = sw.available === false;
  const picCount = (sw.images && sw.images.length) || 0;
  const thumbs = (sw.images || []).slice(0, 4).map((src, pi) => `
  <div class="relative w-9 h-11 rounded-md overflow-hidden border border-black/10 group">
- <img src="${src}" class="w-full h-full object-cover" alt="" />
+ <img src="${attrImg(src)}" class="w-full h-full object-cover" alt="" />
  <button type="button" data-action="rm-photo" data-sid="${safeId}" data-ci="${ci}" data-pi="${pi}"
  class="absolute inset-0 bg-black/50 text-white text-[9px] opacity-0 group-hover:opacity-100">✕</button>
  </div>`).join('');
  return `
  <div class="p-2.5 rounded-xl bg-white border border-black/8 space-y-2">
  <div class="flex flex-wrap items-center gap-2">
- <span class="w-5 h-5 rounded-full border border-black/15 shrink-0" style="background:${sw.hex || '#888'}"></span>
- <span class="text-xs font-medium text-black min-w-[90px]">${sw.name}</span>
- <span class="text-[10px] font-mono text-neutral-400">${sw.hex || '—'}</span>
+ <span class="w-5 h-5 rounded-full border border-black/15 shrink-0" style="background:${escapeHtml(safeColor(sw.hex, '#888'))}"></span>
+ <span class="text-xs font-medium text-black min-w-[90px]">${escapeHtml(sw.name)}</span>
+ <span class="text-[10px] font-mono text-neutral-400">${escapeHtml(sw.hex || '—')}</span>
  <span class="text-[10px] text-neutral-500">${picCount} photo${picCount !== 1 ? 's' : ''}</span>
  <button type="button" data-action="toggle-stock" data-sid="${safeId}" data-ci="${ci}"
  class="ml-auto px-2.5 py-1 rounded-full text-[10px] font-semibold border ${unavail ? 'bg-neutral-100 border-neutral-300 text-neutral-500' : 'bg-emerald-50 border-emerald-600 text-emerald-800'}">
@@ -2912,10 +2803,10 @@ const RING_COLOURS = [
  <div class="rounded-2xl bg-neutral-50 border border-black/8 ${isAvail ? '' : 'opacity-75'} overflow-hidden" data-saree-card="${safeId}">
  <div class="flex items-center justify-between gap-3 p-3.5">
  <div class="flex items-center gap-3 min-w-0">
- <img src="${s.image}" ${act('error', 'imgFallback', [s.fallbackImage])} alt="${s.title}" class="w-12 h-14 rounded-xl object-cover shrink-0" />
+ <img src="${attrImg(s.image)}" ${act('error', 'imgFallback', [s.fallbackImage])} alt="${escapeHtml(s.title)}" class="w-12 h-14 rounded-xl object-cover shrink-0" />
  <div class="min-w-0">
- <p class="font-serif text-base font-bold text-black truncate">${s.title}</p>
- <p class="text-xs text-neutral-500">${s.cluster} • ${formatINR(s.price)} • ${imgCount} pic${imgCount>1?'s':''} • <span class="font-mono">ID: ${sid}</span></p>
+ <p class="font-serif text-base font-bold text-black truncate">${escapeHtml(s.title)}</p>
+ <p class="text-xs text-neutral-500">${escapeHtml(s.cluster)} • ${formatINR(s.price)} • ${imgCount} pic${imgCount>1?'s':''} • <span class="font-mono">ID: ${escapeHtml(sid)}</span></p>
  <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
  ${colourDots || '<span class="text-[10px] text-neutral-400">No colours</span>'}
  <span class="text-[10px] text-neutral-400 ml-0.5">${swatches.length} colour${swatches.length!==1?'s':''}</span>
@@ -2926,13 +2817,13 @@ const RING_COLOURS = [
  <button type="button" data-action="toggle-panel" data-sid="${safeId}" class="px-3 py-1.5 rounded-full text-xs font-semibold border bg-white border-black/15 text-neutral-700 hover:border-black" title="View & manage colours">
  Colours ▾
  </button>
- <button type="button" ${act('click', 'adminToggleAvailable', [safeId])} class="px-3 py-1.5 rounded-full text-xs font-semibold border ${isAvail ? 'bg-emerald-50 border-emerald-600 text-emerald-800' : 'bg-neutral-200 border-neutral-400 text-neutral-600'}">
+ <button type="button" ${act('click', 'adminToggleAvailable', [rawId])} class="px-3 py-1.5 rounded-full text-xs font-semibold border ${isAvail ? 'bg-emerald-50 border-emerald-600 text-emerald-800' : 'bg-neutral-200 border-neutral-400 text-neutral-600'}">
  ${isAvail ? 'Available' : 'Unavailable'}
  </button>
- <button type="button" ${act('click', 'adminToggleFeatured', [safeId])} class="px-3 py-1.5 rounded-full text-xs font-semibold border ${onRing ? 'bg-zari-400/20 border-zari-500 text-stone-900' : 'bg-white border-black/15 text-neutral-500'}">
+ <button type="button" ${act('click', 'adminToggleFeatured', [rawId])} class="px-3 py-1.5 rounded-full text-xs font-semibold border ${onRing ? 'bg-zari-400/20 border-zari-500 text-stone-900' : 'bg-white border-black/15 text-neutral-500'}">
  ${onRing ? 'On Ring' : 'Off Ring'}
  </button>
- <button type="button" ${act('click', 'adminRemoveSaree', [safeId])} class="px-3 py-1.5 rounded-full bg-sindoor-700 hover:bg-sindoor-600 text-white text-xs font-semibold">
+ <button type="button" ${act('click', 'adminRemoveSaree', [rawId])} class="px-3 py-1.5 rounded-full bg-sindoor-700 hover:bg-sindoor-600 text-white text-xs font-semibold">
  Delete
  </button>
  </div>
@@ -2967,8 +2858,8 @@ const RING_COLOURS = [
  if (!btn || !listEl.contains(btn)) return;
  const action = btn.getAttribute('data-action');
  const sid = btn.getAttribute('data-sid');
- const ci = parseInt(btn.getAttribute('data-ci') || '-1', 10);
- const pi = parseInt(btn.getAttribute('data-pi') || '-1', 10);
+ const ci = Number.parseInt(btn.getAttribute('data-ci') || '-1', 10);
+ const pi = Number.parseInt(btn.getAttribute('data-pi') || '-1', 10);
  if (action === 'toggle-panel') adminToggleColourPanel(sid);
  else if (action === 'toggle-stock') adminToggleColourStock(sid, ci);
  else if (action === 'remove-colour') adminRemoveColour(sid, ci);
@@ -2979,8 +2870,8 @@ const RING_COLOURS = [
  const input = ev.target;
  if (!input || input.getAttribute('data-action') !== 'add-photo') return;
  const sid = input.getAttribute('data-sid');
- const ci = parseInt(input.getAttribute('data-ci') || '-1', 10);
- adminAddColourPhotos(sid, ci, input.files);
+ const ci = Number.parseInt(input.getAttribute('data-ci') || '-1', 10);
+ void adminAddColourPhotos(sid, ci, input.files);
  input.value = '';
  });
  }
@@ -3034,7 +2925,7 @@ const RING_COLOURS = [
  detail.innerHTML = 'Choose a patron from the list to view details.';
  return;
  }
- const u = state.allUsers[parseInt(idx, 10)];
+ const u = state.allUsers[Number.parseInt(idx, 10)];
  if (!u) return;
  detail.innerHTML = `
  <p class="font-semibold text-black">${escapeHtml(u.name || '—')}</p>
@@ -3049,18 +2940,18 @@ const RING_COLOURS = [
  const link = String(state.whatsappLink || '').trim();
  const el = document.getElementById('admWhatsappLinkPreview');
  if (el) {
- el.href = link || '#';
+ el.href = safeUrl(link, { fallback: '#' });
  el.textContent = link || 'Paste a WhatsApp link and save';
  }
  const publicLink = document.getElementById('publicWhatsappJoinLink');
  if (publicLink) {
- publicLink.href = link || '#';
+ publicLink.href = safeUrl(link, { fallback: '#' });
  publicLink.textContent = link ? 'Join our WhatsApp' : '';
  publicLink.classList.toggle('hidden', !link);
  }
  const floatingTab = document.getElementById('floatingWhatsappJoinTab');
  if (floatingTab) {
- floatingTab.href = link || '#';
+ floatingTab.href = safeUrl(link, { fallback: '#' });
  floatingTab.classList.toggle('hidden', !link);
  floatingTab.classList.toggle('inline-flex', !!link);
  }
@@ -3136,20 +3027,20 @@ const RING_COLOURS = [
         const isLight = (() => {
           const h = hex.replace('#', '');
           if (h.length !== 6) return false;
-          const r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+          const r = Number.parseInt(h.slice(0, 2), 16), g = Number.parseInt(h.slice(2, 4), 16), b = Number.parseInt(h.slice(4, 6), 16);
           return (r * 299 + g * 587 + b * 114) / 1000 > 180;
         })();
         return `
           <button type="button"
             ${act('click', 'filterByColour', [c])}
-            aria-label="${c}"
-            title="${c}"
+            aria-label="${escapeHtml(c)}"
+            title="${escapeHtml(c)}"
             class="relative w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 shadow-sm transition active:scale-95 ${
               active
                 ? 'ring-2 ring-offset-2 ring-black scale-105 border-white'
                 : (isLight ? 'border-black/15' : 'border-white/50')
             }"
-            style="background:${hex}">
+            style="background:${escapeHtml(hex)}">
             ${active ? '<span class="absolute inset-0 flex items-center justify-center text-white text-sm drop-shadow" style="text-shadow:0 1px 2px rgba(0,0,0,.45)">✓</span>' : ''}
           </button>`;
       }).join('');
@@ -3181,8 +3072,8 @@ const RING_COLOURS = [
           </div>
           ${!allActive && state.activeColour ? `
             <div class="mt-3 pt-2.5 border-t border-black/5 flex items-center gap-2.5 text-sm">
-              <span class="w-5 h-5 rounded-full border border-black/10 shrink-0" style="background:${activeHex || '#888'}"></span>
-              <span class="text-neutral-600">Showing <strong class="text-black">${state.activeColour}</strong></span>
+              <span class="w-5 h-5 rounded-full border border-black/10 shrink-0" style="background:${escapeHtml(activeHex || '#888')}"></span>
+              <span class="text-neutral-600">Showing <strong class="text-black">${escapeHtml(state.activeColour)}</strong></span>
               <button type="button" ${act('click', 'filterByColour', ["All"])} class="ml-auto text-sindoor-700 font-semibold text-xs hover:underline">Clear</button>
             </div>` : ''}
         </div>`;
@@ -3195,7 +3086,6 @@ const RING_COLOURS = [
       renderCatalogGrid();
     }
 
-    /* ---- Admin multi-colour variant helpers (with per-colour photos) ---- */
     let admVariantSeq = 0;
 
     function adminAddColourVariant(name, hex, images) {
@@ -3212,10 +3102,10 @@ const RING_COLOURS = [
       row.innerHTML = `
         <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
           <span data-role="num" class="text-[10px] font-mono text-neutral-400 w-5 shrink-0">${wrap.children.length + 1}</span>
-          <input type="text" data-role="name" required placeholder="Colour name e.g. Rani Pink" value="${n.replace(/"/g, '&quot;')}"
+          <input type="text" data-role="name" required placeholder="Colour name e.g. Rani Pink" value="${escapeHtml(n)}"
             class="flex-1 min-w-[120px] px-3 py-2 rounded-lg bg-neutral-50 border border-black/10 text-sm focus:outline-none focus:border-black" />
-          <input type="color" data-role="hexpicker" value="${h}" class="w-10 h-9 rounded-lg border border-black/10 cursor-pointer bg-white shrink-0" title="Approximate colour" />
-          <input type="text" data-role="hextext" value="${h}" placeholder="#RRGGBB"
+          <input type="color" data-role="hexpicker" value="${escapeHtml(h)}" class="w-10 h-9 rounded-lg border border-black/10 cursor-pointer bg-white shrink-0" title="Approximate colour" />
+          <input type="text" data-role="hextext" value="${escapeHtml(h)}" placeholder="#RRGGBB"
             class="w-[92px] px-2 py-2 rounded-lg bg-neutral-50 border border-black/10 font-mono text-xs focus:outline-none focus:border-black shrink-0" />
           <label class="flex items-center gap-1.5 text-[11px] text-neutral-600 shrink-0 cursor-pointer select-none" title="Uncheck if this colour is out of stock">
             <input type="checkbox" data-role="available" checked class="w-3.5 h-3.5 rounded border-black/20 text-emerald-600" />
@@ -3283,13 +3173,13 @@ const RING_COLOURS = [
       }
       box.innerHTML = imgs.map((src, i) => `
         <div class="relative w-12 h-14 rounded-lg overflow-hidden border border-black/10 group">
-          <img src="${src}" class="w-full h-full object-cover" alt="" />
+          <img src="${attrImg(src)}" class="w-full h-full object-cover" alt="" />
           <button type="button" data-idx="${i}" class="absolute inset-0 bg-black/50 text-white text-[10px] opacity-0 group-hover:opacity-100 transition">✕</button>
         </div>
       `).join('');
       box.querySelectorAll('button[data-idx]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          const idx = Number.parseInt(btn.getAttribute('data-idx'), 10);
           row._images.splice(idx, 1);
           adminRenderVariantPreviews(row);
         });
@@ -3405,8 +3295,8 @@ const RING_COLOURS = [
         return;
       }
       const panel = document.getElementById('admColourPanel-' + sareeId);
-      const nameEl = panel ? panel.querySelector('[data-role="quick-name"]') : document.querySelector(`[data-role="quick-name"][data-sid="${sareeId}"]`);
-      const hexEl = panel ? panel.querySelector('[data-role="quick-hex"]') : document.querySelector(`[data-role="quick-hex"][data-sid="${sareeId}"]`);
+      const nameEl = panel ? panel.querySelector('[data-role="quick-name"]') : document.querySelector(`[data-role="quick-name"][data-sid="${CSS.escape(String(sareeId))}"]`);
+      const hexEl = panel ? panel.querySelector('[data-role="quick-hex"]') : document.querySelector(`[data-role="quick-hex"][data-sid="${CSS.escape(String(sareeId))}"]`);
       const name = (nameEl && nameEl.value || '').trim();
       const hex = (hexEl && hexEl.value) || '#A61C4C';
       if (!name) {
@@ -3486,7 +3376,7 @@ const RING_COLOURS = [
  e.preventDefault();
  const title = document.getElementById('admTitle').value.trim();
  const cluster = document.getElementById('admCluster').value;
- const price = parseInt(document.getElementById('admPrice').value, 10) || 15000;
+ const price = Number.parseInt(document.getElementById('admPrice').value, 10) || 15000;
  const sareeId = document.getElementById('admSareeId').value.trim();
  const weave = document.getElementById('admWeave').value.trim();
       const variants = adminCollectColourVariants();
@@ -3659,7 +3549,7 @@ const RING_COLOURS = [
  async function adminUpdateContactEmail() {
  const el = document.getElementById('admContactEmailInput');
  const val = (el && el.value || '').trim();
- if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+ if (!val || !isEmailLike(val)) {
  showToast('Enter a valid email address', '', 'sindoor');
  return;
  }
@@ -3730,7 +3620,7 @@ const RING_COLOURS = [
  let loadedInTime = false;
  const loading = loadServerData().then(() => { loadedInTime = true; });
  await Promise.race([loading, new Promise((resolve) => setTimeout(resolve, 3500))]);
- if (!loadedInTime) loading.then(refreshStorefront);
+ if (!loadedInTime) void loading.then(refreshStorefront);
  syncWhatsappLinkPreview();
  syncPublicContactEmail();
  buildHeroRing();
@@ -3746,13 +3636,11 @@ const RING_COLOURS = [
 
  setTimeout(dismissPreloader, 2400);
 
- // Open admin portal if URL already has #admin
  if (window.location.hash === '#admin') {
  openAdminPortal();
  }
  };
 
- // React to later navigation to /#admin
  window.addEventListener('hashchange', function () {
  if (window.location.hash === '#admin') {
  openAdminPortal();

@@ -4,6 +4,14 @@ pipeline {
     }
     agent any
 
+    parameters {
+        booleanParam(
+            name: 'ACTIVE_PENTEST',
+            defaultValue: false,
+            description: 'Run the full OWASP ZAP ACTIVE scan (real attack payloads, slower: up to ~25 min) instead of the fast passive baseline.'
+        )
+    }
+
     options {
         timestamps()
         timeout(time: 45, unit: 'MINUTES')
@@ -132,6 +140,10 @@ pipeline {
                 script {
                     def scannerHome = tool 'SonarScanner'
 
+                    // cpd.exclusions: pure data tables (starter saree records, the action allow-list) look "duplicated"
+                    //   because every row has the same shape; they are not logic worth de-duplicating.
+                    // multicriteria S2187 ("file has no tests"): the database tests declare their tests through the
+                    //   dbTest() helper (backend/tests/helpers/testdb.ts), which Sonar cannot see through.
                     withSonarQubeEnv('Local-SonarQube') {
                         sh """
                             set -eu
@@ -144,6 +156,12 @@ pipeline {
                                 '-Dsonar.test.inclusions=backend/tests/**/*.test.ts,backend/tests/**/*.test.mjs,frontend/tests/**/*.test.mjs' \
                                 '-Dsonar.exclusions=**/node_modules/**,**/dist/**,**/coverage/**,backend/tests/**,frontend/tests/**,**/*.test.ts,**/*.test.tsx,**/*.test.mjs' \
                                 '-Dsonar.coverage.exclusions=frontend/js/**,backend/scripts/**' \
+                                '-Dsonar.cpd.exclusions=backend/seed/**,frontend/js/actions.js,frontend/js/default-catalogue.js' \
+                                '-Dsonar.issue.ignore.multicriteria=t1,t2' \
+                                '-Dsonar.issue.ignore.multicriteria.t1.ruleKey=typescript:S2187' \
+                                '-Dsonar.issue.ignore.multicriteria.t1.resourceKey=backend/tests/**' \
+                                '-Dsonar.issue.ignore.multicriteria.t2.ruleKey=javascript:S2187' \
+                                '-Dsonar.issue.ignore.multicriteria.t2.resourceKey=backend/tests/**' \
                                 '-Dsonar.sourceEncoding=UTF-8' \
                                 '-Dsonar.javascript.lcov.reportPaths=backend/coverage/lcov.info,frontend/coverage/lcov.info' \
                                 '-Dsonar.qualitygate.wait=false'
@@ -280,6 +298,72 @@ pipeline {
                         --exit-code 1 \
                         "${FRONTEND_IMAGE}:${BUILD_NUMBER}"
                 '''
+            }
+        }
+
+        stage('Penetration Testing (DAST)') {
+            options { timeout(time: 35, unit: 'MINUTES') }
+            steps {
+                // Attacks the exact images that were just built and scanned, running in a throw-away stack
+                // (compose.test.yaml + compose.pentest.yaml: PostgreSQL, backend and nginx front end).
+                // 1) our own attack suite (backend/tests/pentest.test.mjs): auth bypass, IDOR, injection, CORS,
+                //    path traversal, oversized bodies, brute force, information leaks.
+                // 2) OWASP ZAP: spiders the site and tests it. Passive baseline by default; tick ACTIVE_PENTEST for
+                //    the full active scan. Findings listed as FAIL in .zap/rules.tsv stop the pipeline.
+                sh '''
+                    set -eu
+                    PT="docker compose -p sbt-pentest -f compose.test.yaml -f compose.pentest.yaml"
+
+                    rm -rf zap-out
+                    mkdir zap-out
+                    chmod 777 zap-out
+                    cp .zap/rules.tsv zap-out/rules.tsv
+
+                    $PT up -d --wait
+
+                    echo "=== 1/2 Attack suite ==="
+                    BASE_URL=http://127.0.0.1:13000 \
+                    FRONTEND_URL=http://127.0.0.1:18081 \
+                        npm --prefix backend run test:pentest
+
+                    echo "=== 2/2 OWASP ZAP ==="
+                    if [ "${ACTIVE_PENTEST:-false}" = "true" ]; then
+                        ZAP_SCRIPT=zap-full-scan.py
+                        ZAP_EXTRA="-T 20"
+                    else
+                        ZAP_SCRIPT=zap-baseline.py
+                        ZAP_EXTRA=""
+                    fi
+
+                    set +e
+                    docker run --rm \
+                        --network sbt-pentest_test-network \
+                        -v "$PWD/zap-out:/zap/wrk:rw" \
+                        ghcr.io/zaproxy/zaproxy:stable \
+                        "$ZAP_SCRIPT" \
+                        -t http://frontend-test:8080 \
+                        -c rules.tsv \
+                        -r zap-report.html \
+                        -J zap-report.json \
+                        -j -m 3 $ZAP_EXTRA
+                    zap_rc=$?
+                    set -e
+
+                    echo "ZAP exit code: $zap_rc  (0 = clean, 2 = warnings only, 1 = a FAIL rule matched, 3 = ZAP error)"
+                    # Warnings (2) are shown in the report but do not block; FAIL (1) or a scanner error (3) do.
+                    [ "$zap_rc" -eq 0 ] || [ "$zap_rc" -eq 2 ]
+                '''
+            }
+            post {
+                always {
+                    sh '''
+                        docker compose -p sbt-pentest -f compose.test.yaml -f compose.pentest.yaml \
+                            logs --no-color backend-test > zap-out/backend.log 2>&1 || true
+                        docker compose -p sbt-pentest -f compose.test.yaml -f compose.pentest.yaml \
+                            down --volumes --remove-orphans || true
+                    '''
+                    archiveArtifacts(artifacts: 'zap-out/*.html,zap-out/*.json,zap-out/backend.log', allowEmptyArchive: true)
+                }
             }
         }
 
@@ -482,6 +566,7 @@ az containerapp show --name sbt-frontend --resource-group rg-sbt-production \
                 - Dependency security scanning
                 - Secret scanning
                 - Docker image builds and vulnerability scans
+                - Penetration testing (attack suite + OWASP ZAP)
                 - Docker Hub image publishing
                 - Azure Container Apps deployment (main branch only)
                 - PostgreSQL Container App intentionally excluded from CD

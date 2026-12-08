@@ -40,7 +40,7 @@ export function validate(body: any): Store | string {
   for (const s of body.sarees) {
     if (!s || typeof s.id !== 'string' || typeof s.sku !== 'string' || !s.sku.trim()) return 'Every saree needs a code.';
     if (typeof s.name !== 'string' || !s.name.trim() || s.name.length > 200 || s.sku.length > 60) return `Saree ${s.sku} needs a name (max 200 characters) and a code (max 60).`;
-    if (typeof s.price !== 'number' || !isFinite(s.price) || s.price < 0) return `Saree ${s.sku} has a bad price.`;
+    if (typeof s.price !== 'number' || !Number.isFinite(s.price) || s.price < 0) return `Saree ${s.sku} has a bad price.`;
     if (s.stockQuantity !== undefined && (!Number.isInteger(s.stockQuantity) || s.stockQuantity < 0 || s.stockQuantity > 1000000)) return `Saree ${s.sku} stock must be a whole number from 0 to 1,000,000.`;
     if (s.stockQuantity !== undefined) s.inStock = s.stockQuantity > 0;
     if (!catIds.has(s.categoryId)) return `Saree ${s.sku} is in a category that does not exist.`;
@@ -85,6 +85,7 @@ function normalize(store: Store): Store {
  */
 export function createCatalogue(db: Db, seed: () => Store, legacyFile?: string) {
   const SYS: Ctx = { role: 'system' };
+  const GUEST: Ctx = Object.freeze({ role: 'guest' as const });
 
   /** Writes the whole catalogue using the caller's transaction. */
   async function save(c: PoolClient, store: Store): Promise<Store> {
@@ -143,7 +144,7 @@ export function createCatalogue(db: Db, seed: () => Store, legacyFile?: string) 
     async ensure() {
       await db.tx(SYS, (c) => lock(c));
     },
-    async read(ctx: Ctx = { role: 'guest' }): Promise<Store> {
+    async read(ctx: Ctx = GUEST): Promise<Store> {
       const rows = await db.q(ctx, 'SELECT payload FROM store_state WHERE id = 1');
       if (rows[0]?.payload) return rows[0].payload as Store;
       return db.tx(SYS, (c) => lock(c));

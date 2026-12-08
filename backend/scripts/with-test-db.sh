@@ -6,7 +6,9 @@ set -euo pipefail
 NAME="sbt-test-pg-$$"
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT
-docker run -d --name "$NAME" -e POSTGRES_PASSWORD=ci-only -p 127.0.0.1::5432 postgres:16 >/dev/null
+# A fresh random password for every run: nothing secret-looking is stored in the repository.
+DB_PASSWORD="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+docker run -d --name "$NAME" -e POSTGRES_PASSWORD="$DB_PASSWORD" -p 127.0.0.1::5432 postgres:16 >/dev/null
 
 # Wait until the FINAL server accepts connections over TCP.
 # The official image first starts a temporary server that listens only on a local socket, runs its init
@@ -36,5 +38,5 @@ if [ "$reach" != 1 ]; then
   exit 1
 fi
 
-export TEST_DATABASE_URL="postgres://postgres:ci-only@127.0.0.1:${PORT}/postgres"
+export TEST_DATABASE_URL="postgres://postgres:${DB_PASSWORD}@127.0.0.1:${PORT}/postgres"
 "$@"

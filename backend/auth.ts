@@ -3,6 +3,7 @@ import crypto from 'crypto';
 import type { PoolClient } from 'pg';
 import { promisify } from 'util';
 import { bearerToken, isId, clientInfo, asyncRoute, sha256hex } from './security.js';
+import { looksLikeEmail } from './textUtil.js';
 import { PgLimiter, type Limiter } from './sharedLimiter.js';
 import { noopAudit, maskPhone, type AuditLog } from './audit.js';
 import { setCtx, type Db } from './db.js';
@@ -104,7 +105,7 @@ export function setupAuth(app: Express, db: Db, requireAdmin: RequestHandler, au
   const cleanText = (v: unknown, max: number): string | null =>
     typeof v === 'string' && v.trim().length <= max ? v.trim() : null;
 
-  const validEmail = (e: string) => e === '' || (e.length <= 150 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e));
+  const validEmail = (e: string) => e === '' || (e.length <= 150 && looksLikeEmail(e));
 
   /** A list of saved delivery addresses: up to 10, each up to 500 characters. Returns null when the input is not valid. */
   const cleanAddresses = (v: unknown): string[] | null => {

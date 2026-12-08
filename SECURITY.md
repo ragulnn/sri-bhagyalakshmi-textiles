@@ -18,7 +18,8 @@ optional protections. Every statement below is backed by a test (`backend/tests`
    site and the admin portal, watch the browser console for "Content-Security-Policy-Report-Only" messages, then
    remove the variable to enforce. The page was converted automatically and tested in jsdom, **not in a real
    browser**, so do this visual pass.
-6. **The database must be reachable by every replica** and migrations are applied automatically at startup (see below).
+6. **Set `APP_DB_PASSWORD`** in `.env` (a different long random password from `POSTGRES_PASSWORD`). Compose refuses to start without it.
+7. **The database must be reachable by every replica** and migrations are applied automatically at startup (see below).
 
 ## Deploying on Azure Container Apps
 
@@ -61,9 +62,19 @@ optional protections. Every statement below is backed by a test (`backend/tests`
   filter, an IDOR) and against any *other* database login, but not against an attacker who fully controls the
   application process (they could claim to be `admin`). That is why admin authentication, the audit log and the
   restricted role below matter too.
-- **Least privilege:** `database/hardening.sql` creates `textiles_app` (no superuser/DDL/role creation; the audit
-  table is insert-and-select only). Run it once, then switch `DATABASE_URL`. The backend warns at startup while it
-  still connects as a superuser, because **superusers bypass RLS**.
+- **Least privilege (now automatic in Docker Compose):** the app connects as `textiles_app` (no superuser, no DDL, no
+  role creation, `NOBYPASSRLS`). `database/init/01-app-role.sh` creates it the first time the database volume is
+  created, and backend migration `005` grants it only what it needs: read/write on the application tables (row-level
+  security still decides which rows), **insert and select only on the audit table**, read-only on `schema_migrations`,
+  and automatic grants on tables added by later migrations. The owner login (`textiles_user`, a superuser) is used
+  only for schema migrations at startup (`MIGRATION_DATABASE_URL`). Verified by `tests/app-role.test.ts` and by
+  starting the server in production mode as that role. For other hosts, `database/hardening.sql` does the same.
+  The backend still warns at startup if it finds itself connected as a superuser, because **superusers bypass RLS**.
+  **Upgrading an existing Compose volume** (the init script only runs on a brand-new volume): add `APP_DB_PASSWORD` to
+  `.env`, start only the database (`docker compose up -d database`), then run
+  `docker compose exec -T database psql -U textiles_user -d textiles -v app_password="'<APP_DB_PASSWORD>'" < database/hardening.sql`,
+  then `docker compose up -d`. Migration `005` applies the rest on the next start.
+  **Not yet done:** the Kubernetes manifests in `k8s/` still connect as the owner; apply the same split before using them.
 - `statement_timeout` / `idle_in_transaction_session_timeout` of 15 s; `DATABASE_SSL=require` for managed Postgres.
 - **Orders, users, enquiries, settings and sessions are now in PostgreSQL** (they were JSON files), with foreign keys,
   unique constraints (one account per phone number, even across replicas) and sequences for order numbers.
@@ -138,6 +149,35 @@ optional protections. Every statement below is backed by a test (`backend/tests`
   Floods are capped per action and IP; admin actions are never dropped.
 - **Who:** there is one admin account, so the actor is "admin" plus a short session id and IP. Per-person
   attribution would need separate admin accounts.
+
+## 7. Penetration testing (runs before every deployment)
+
+Jenkins stage **Penetration Testing (DAST)** runs after the Trivy scan and **before** the images are pushed or
+deployed. It starts a throw-away copy of the whole site (PostgreSQL, backend, nginx front end) from the images
+that were just built, attacks it, and stops the pipeline if an attack works.
+
+| Part | What it does |
+| --- | --- |
+| `backend/tests/pentest.test.mjs` (20 attacks) | Admin and customer API access with no token, garbage, forged (`alg:none`) and customer tokens; path tricks; mass assignment (sign up as admin); IDOR between two customers; user enumeration; SQL-injection payloads; wrong data types; reflected input; CORS from a foreign origin; TRACE and unexpected methods; path traversal; oversized, deeply nested and XML bodies; non-admin uploads; exposed `.env` / `.git` / source files; server-version and stack-trace leaks; security headers and CSP; admin and customer brute force (rate limiting). |
+| OWASP ZAP (`.zap/rules.tsv`) | Spiders the real site (including the single-page app) and tests it. **Default: passive baseline** (fast). Tick **ACTIVE_PENTEST** when starting the build for the full **active** scan, which sends real attack payloads (up to about 25 minutes). Rules marked `FAIL` (CSP, clickjacking, nosniff, error disclosure, XSS, SQL injection, traversal, command/template/XXE injection) fail the build; other findings are warnings in the report. |
+
+Reports (`zap-out/zap-report.html`, `.json`, `backend.log`) are archived on every build.
+
+Run it yourself on a laptop (needs Docker):
+
+```bash
+docker compose -p sbt-pentest -f compose.test.yaml -f compose.pentest.yaml up -d --build --wait
+BASE_URL=http://127.0.0.1:13000 FRONTEND_URL=http://127.0.0.1:18081 npm --prefix backend run test:pentest
+docker compose -p sbt-pentest -f compose.test.yaml -f compose.pentest.yaml down --volumes
+```
+
+**Rules of the road**
+- Only ever aim these tools at the throw-away stack. They create customers and deliberately trip the login limiters.
+  Do not point them at production, and only scan systems you own.
+- Tune `.zap/rules.tsv` after the first real report: move an alert to `IGNORE` (with a reason in the third column) if it
+  is a false positive, or to `FAIL` if you want it to block releases.
+- Automated scanning finds common problems; it does not replace a human penetration test. Have an independent tester
+  review the site before launch and after major changes (payments, new login methods).
 
 ## Migrating from the JSON-file version
 

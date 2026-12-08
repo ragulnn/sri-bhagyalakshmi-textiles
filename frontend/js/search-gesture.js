@@ -38,9 +38,7 @@
   });
   // A horizontal swipe inside search must never be interpreted as a hero-ring drag.
   modal.addEventListener('touchstart', () => {
-    if (typeof ringDragging !== 'undefined') ringDragging = false;
-    if (typeof ringIsDragGesture !== 'undefined') ringIsDragGesture = false;
-    if (typeof ringPointerId !== 'undefined') ringPointerId = null;
+    if (typeof resetRingDragState === 'function') resetRingDragState();
   }, { passive: true });
 
   // Android left-edge swipe is the browser Back gesture → popstate only.

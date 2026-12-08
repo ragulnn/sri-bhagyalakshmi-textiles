@@ -11,7 +11,8 @@
     "test:integration": "node --test tests/integration.test.mjs",
     "audit:verify": "tsx scripts/verify-audit.ts",
     "migrate": "tsx scripts/migrate.ts",
-    "seed:storefront": "tsx scripts/seed-storefront.ts"
+    "seed:storefront": "tsx scripts/seed-storefront.ts",
+    "test:pentest": "node --test tests/pentest.test.mjs"
   },
   "dependencies": {
     "@azure/identity": "^4.13.0",

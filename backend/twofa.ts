@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { stripTrailing } from './textUtil.js';
 
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 
@@ -22,7 +23,7 @@ export function base32Decode(s: string): Buffer {
   let bits = 0;
   let value = 0;
   const bytes: number[] = [];
-  for (const ch of s.replace(/=+$/, '').toUpperCase()) {
+  for (const ch of stripTrailing(s, '=').toUpperCase()) {
     const idx = ALPHABET.indexOf(ch);
     if (idx < 0) continue;
     value = (value << 5) | idx;

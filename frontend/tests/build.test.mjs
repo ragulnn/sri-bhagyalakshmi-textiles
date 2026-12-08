@@ -39,6 +39,20 @@ test('nothing in the built site loads from a CDN, and Anime.js is self-hosted', 
   assert.match(fs.readFileSync(dist('vendor/anime.min.js'), 'utf8').slice(0, 400), /anime/i);
 });
 
-test('the built page is identical to the source page (the build only adds files)', () => {
-  assert.equal(html, fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
+test('the built page is the source page with comments removed (nothing else changes)', () => {
+  const norm = (h) => h.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ');
+  assert.equal(norm(html), norm(fs.readFileSync(path.join(root, 'index.html'), 'utf8')));
+});
+
+
+test('the built site carries no comments (HTML, CSS or the app scripts) and still parses', async () => {
+  const { default: vm } = await import('node:vm');
+  assert.ok(!/<!--/.test(html), 'HTML comments stripped');
+  assert.ok(!/\/\*/.test(fs.readFileSync(dist('css/custom.css'), 'utf8')), 'CSS comments stripped');
+  for (const f of fs.readdirSync(dist('js'))) {
+    const code = fs.readFileSync(dist('js', f), 'utf8');
+    assert.doesNotThrow(() => new vm.Script(code, { filename: f }), f);
+    const commentLines = code.split('\n').filter((l) => /^\s*(?:\/\/|\/\*)/.test(l));
+    assert.deepEqual(commentLines, [], `${f}: comment lines left in the build`);
+  }
 });

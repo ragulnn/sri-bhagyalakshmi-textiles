@@ -178,7 +178,7 @@ export function createAuditLog(
   }
 
   function kick() {
-    if (!pumping) pumping = pump().finally(() => { pumping = null; if (queue.length) kick(); });
+    if (pumping === null) pumping = pump().finally(() => { pumping = null; if (queue.length) kick(); });
   }
 
   function enqueue(ev: AuditEvent) {
@@ -235,8 +235,8 @@ export function createAuditLog(
   }
 
   async function flush() {
-    while (pumping || queue.length) {
-      if (!pumping) kick();
+    while (pumping !== null || queue.length > 0) {
+      if (pumping === null) kick();
       await pumping;
     }
   }

@@ -120,3 +120,34 @@ test('REGRESSION: a handler is never rewritten inside a quoted selector string',
   assert.match(allCode, /querySelectorAll\('button\[data-on-click="toggleCartDrawer"\]'\)/);
   assert.ok(css.includes('#stickyNav button[data-on-click="toggleCartDrawer"]'));
 });
+
+
+test('the policy has no wildcard sources: no bare *, no scheme-only https:/http: source, in any directive', () => {
+  for (const m of policy.matchAll(/(?:^|; )([a-z-]+) ([^;]+)/g)) {
+    for (const src of m[2].split(/\s+/)) {
+      assert.ok(src !== '*' && !/^\*\./.test(src), `${m[1]}: wildcard source ${src}`);
+      assert.ok(!/^https?:$/.test(src), `${m[1]}: scheme-wide source ${src}`);
+    }
+  }
+  assert.match(directive('img-src'), /^'self' data: blob: https:\/\/lh3\.googleusercontent\.com https:\/\/images\.unsplash\.com$/);
+});
+
+test('every off-origin <script>/<link> either has SRI + crossorigin or is the dynamic Google Fonts stylesheet', () => {
+  for (const m of html.matchAll(/<(?:script|link)\b[^>]*>/g)) {
+    const tag = m[0];
+    const url = /(?:src|href)="(https?:\/\/[^"]+)"/.exec(tag)?.[1];
+    if (!url || /rel="preconnect"/.test(tag) || /rel="icon"/.test(tag)) continue;
+    if (url.startsWith('https://fonts.googleapis.com/')) { assert.match(tag, /crossorigin="anonymous"/, 'fonts CSS is fetched in CORS mode'); continue; }
+    assert.match(tag, /integrity="sha(?:256|384|512)-[A-Za-z0-9+/=]+"/, `${url} needs integrity`);
+    assert.match(tag, /crossorigin="anonymous"/, `${url} needs crossorigin`);
+  }
+});
+
+test('no sensitive developer comments remain in the source files', () => {
+  const bad = /(?:<!--|\/\*|(?:^|\s)\/\/)[^\n]*\b(?:TODO|FIXME|HACK|XXX|password|secret|token|debug|MFA|TOTP|admin)\b/i;
+  const sources = { 'index.html': html, ...Object.fromEntries(Object.entries(js).map(([f, c]) => [`js/${f}`, c])), 'css/custom.css': css };
+  for (const [f, text] of Object.entries(sources)) {
+    const hits = text.split('\n').filter((l) => bad.test(l) && !/https?:\/\//.test(l.split(/\/\/|<!--/)[0] + ''));
+    assert.deepEqual(hits.filter((l) => /^\s*(?:\/\/|\/\*|\*|<!--)/.test(l)), [], f);
+  }
+});

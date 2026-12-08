@@ -25,7 +25,13 @@ RUN apk upgrade --no-cache \
     && chown -R node:node /data
 
 COPY --from=deps --chown=node:node /app/node_modules ./node_modules
-COPY --chown=node:node . .
+# Copy only what the server needs, by name, so nothing else in the build folder (tests, notes, local
+# files) can end up in the image by accident.
+COPY --chown=node:node package.json tsconfig.json ./
+COPY --chown=node:node *.ts ./
+COPY --chown=node:node migrations/*.sql ./migrations/
+COPY --chown=node:node seed/*.ts seed/*.json ./seed/
+COPY --chown=node:node scripts/*.ts ./scripts/
 
 USER node
 

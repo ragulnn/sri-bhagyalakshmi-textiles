@@ -1,4 +1,4 @@
-import type { Request, RequestHandler } from 'express';
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import type { Db } from './db.js';
 
 /**
@@ -78,17 +78,22 @@ export function sharedRateLimit(
   limiter: Limiter,
   opts: { name: string; max: number; windowMs: number; key?: (req: Request) => string; onLimit?: (req: Request) => void }
 ): RequestHandler {
-  return async (req, res, next) => {
+  const check = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const key = `${opts.name}:${opts.key ? opts.key(req) : req.ip || 'unknown'}`;
       if (await limiter.consume(key, opts.max, opts.windowMs)) {
         res.setHeader('Retry-After', String(await limiter.retryAfter(key, opts.windowMs)));
         opts.onLimit?.(req);
-        return res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
+        res.status(429).json({ error: 'Too many requests. Please slow down and try again shortly.' });
+        return;
       }
       next();
     } catch (error) {
       next(error);
     }
+  };
+  // Express expects a handler that returns nothing; errors are already routed to next() above.
+  return (req, res, next) => {
+    check(req, res, next).catch(next);
   };
 }

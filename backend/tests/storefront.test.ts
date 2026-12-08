@@ -40,6 +40,19 @@ test('bad shapes are refused', () => {
   for (const b of bad) assert.ok('error' in validateStorefront(b), JSON.stringify(b)?.slice(0, 80));
 });
 
+test('pasted HTML and attribute-breaking photo links are refused', () => {
+  assert.ok('error' in validateStorefront(doc([saree({ title: '<img src=x onerror=alert(1)>' })])));
+  assert.ok('error' in validateStorefront(doc([saree({ weave: 'silk <b>bold</b>' })])));
+  assert.ok('error' in validateStorefront(doc([saree({ swatches: [{ name: '<script>x</script>' }] })])));
+  assert.ok('error' in validateStorefront(doc([], ['<i>x</i>'])));
+  for (const u of ['https://x.com/a.jpg" onerror="alert(1)', "https://x.com/a.jpg' onerror='x", 'https://x.com/a b.jpg', 'https://x.com/a.jpg<', '/uploads/a.jpg`', 'https://x.com/a\\b.jpg']) {
+    assert.equal(okPhoto(u), false, u);
+    assert.ok('error' in validateStorefront(doc([saree({ image: u })])), u);
+  }
+  assert.equal(okPhoto('https://images.unsplash.com/photo-1?auto=format&fit=crop&w=900&q=85'), true, 'normal photo links still work');
+  assert.ok('value' in validateStorefront(doc([saree({ title: 'Kanchipuram Silk & Zari (Bridal) - 9 yard' })])), 'ampersands and brackets in names are fine');
+});
+
 test('prototype-pollution keys and over-long text are refused', () => {
   assert.ok('error' in validateStorefront(JSON.parse('{"sarees":[{"id":"a","title":"t","price":1,"__proto__":{"x":1}}],"collections":["c"]}')));
   assert.ok('error' in validateStorefront(doc([saree({ title: 'x'.repeat(201) })])));

@@ -9,8 +9,11 @@ services:
       POSTGRES_DB: textiles
       POSTGRES_USER: textiles_user
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      # Password of the restricted login the backend uses at runtime (created on first start by database/init)
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}
     volumes:
       - sbt-postgres-data:/var/lib/postgresql/data
+      - ./database/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U textiles_user -d textiles"]
       interval: 10s
@@ -30,7 +33,8 @@ services:
       NODE_ENV: production
       PORT: "3000"
       DATA_DIR: /data
-      DATABASE_URL: postgres://textiles_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@database:5432/textiles
+      # Runtime login: restricted role, so row-level security applies (a superuser would bypass it)
+      DATABASE_URL: postgres://textiles_app:${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in .env}@database:5432/textiles
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
       TRUST_PROXY: "1"
       # Optional hardening switches (see SECURITY.md). All safe to leave unset.
@@ -39,8 +43,8 @@ services:
       AUDIT_HMAC_KEY: ${AUDIT_HMAC_KEY:-}
       WEBHOOK_SECRET: ${WEBHOOK_SECRET:-}
       DATABASE_SSL: ${DATABASE_SSL:-}
-      # Owner credentials, used only to apply schema migrations (leave unset to migrate with DATABASE_URL)
-      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:-}
+      # Owner credentials, used only at startup to apply schema migrations; the app itself runs as textiles_app
+      MIGRATION_DATABASE_URL: postgres://textiles_user:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@database:5432/textiles
     expose:
       - "3000"
     volumes:

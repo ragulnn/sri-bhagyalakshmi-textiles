@@ -27,9 +27,9 @@ function readJson(file: string): any | undefined {
 }
 const iso = (v: unknown) => {
   const d = new Date(String(v));
-  return isNaN(d.getTime()) ? new Date() : d;
+  return Number.isNaN(d.getTime()) ? new Date() : d;
 };
-const num = (v: unknown, d = 0) => (typeof v === 'number' && isFinite(v) ? v : d);
+const num = (v: unknown, d = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
 
 export interface ImportResult {
   users: number;

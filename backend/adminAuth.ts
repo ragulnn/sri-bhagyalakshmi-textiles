@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import type { Request, RequestHandler } from 'express';
+import type { Request, Response, NextFunction, RequestHandler } from 'express';
 import { bearerToken, sha256hex } from './security.js';
 import type { AuditLog } from './audit.js';
 import { noopAudit } from './audit.js';
@@ -49,7 +49,7 @@ export type AdminSessions = ReturnType<typeof createAdminSessions>;
 
 /** The one gate for every admin API. Authorization is decided here, from the token, on the server. */
 export function requireAdminFactory(sessions: AdminSessions, audit: AuditLog = noopAudit): RequestHandler {
-  return async (req, res, next) => {
+  const check = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const token = bearerToken(req);
       const id = await sessions.validate(token);
@@ -61,13 +61,18 @@ export function requireAdminFactory(sessions: AdminSessions, audit: AuditLog = n
           target: `${req.method} ${req.path}`,
           details: { tokenPresented: !!token }
         });
-        return res.status(401).json({ error: 'Please log in again.' });
+        res.status(401).json({ error: 'Please log in again.' });
+        return;
       }
       (req as any).identity = { role: 'admin', id };
       next();
     } catch (error) {
       next(error);
     }
+  };
+  // Express expects a handler that returns nothing; errors are already routed to next() above.
+  return (req, res, next) => {
+    check(req, res, next).catch(next);
   };
 }
 

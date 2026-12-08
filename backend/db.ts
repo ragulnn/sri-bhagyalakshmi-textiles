@@ -58,7 +58,7 @@ export function listMigrations(): { version: number; name: string; sql: string }
   return fs
     .readdirSync(MIGRATIONS_DIR)
     .filter((f) => /^\d{3}_.+\.sql$/.test(f))
-    .sort()
+    .sort((a, b) => a.localeCompare(b))
     .map((f) => ({ version: Number(f.slice(0, 3)), name: f, sql: fs.readFileSync(path.join(MIGRATIONS_DIR, f), 'utf8') }));
 }
 

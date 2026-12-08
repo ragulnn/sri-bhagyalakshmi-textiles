@@ -18,7 +18,8 @@ export interface StorefrontDoc {
 
 const MAX_SAREES = 2000;
 const MAX_STR = 2000;
-const URL_OK = /^(https?:\/\/|\/uploads\/)/;
+// Real links or our own uploads, with no spaces, quotes, angle brackets or backslashes that could break out of an HTML attribute.
+const URL_OK = /^(https?:\/\/|\/uploads\/)[^\s"'<>`\\]*$/;
 
 const isObj = (v: unknown): v is Record<string, any> => !!v && typeof v === 'object' && !Array.isArray(v);
 
@@ -27,7 +28,12 @@ export const okPhoto = (u: unknown): boolean => typeof u === 'string' && u.lengt
 
 function deepLimits(v: any, depth = 0): string | null {
   if (depth > 6) return 'Data is nested too deeply.';
-  if (typeof v === 'string') return v.length > MAX_STR ? 'A value is too long.' : null;
+  if (typeof v === 'string') {
+    if (v.length > MAX_STR) return 'A value is too long.';
+    // Names and descriptions are plain text: pasted HTML is refused (the page also escapes everything it shows).
+    if (v.includes('<') || v.includes('>')) return 'Text cannot contain the < or > characters.';
+  }
+  if (typeof v === 'string') return null;
   if (Array.isArray(v)) {
     if (v.length > 500) return 'A list is too long.';
     for (const x of v) { const e = deepLimits(x, depth + 1); if (e) return e; }
@@ -60,7 +66,7 @@ export function validateStorefront(body: unknown): { ok: true; value: Storefront
     if (ids.has(s.id)) return { ok: false, error: `Duplicate design id: ${s.id}` };
     ids.add(s.id);
     if (typeof s.title !== 'string' || !s.title.trim() || s.title.length > 200) return { ok: false, error: 'Every design needs a name (max 200 characters).' };
-    if (typeof s.price !== 'number' || !isFinite(s.price) || s.price < 0 || s.price > 10_000_000) return { ok: false, error: `"${s.title}" has a bad price.` };
+    if (typeof s.price !== 'number' || !Number.isFinite(s.price) || s.price < 0 || s.price > 10_000_000) return { ok: false, error: `"${s.title}" has a bad price.` };
     for (const f of ['image', 'fallbackImage']) {
       if (s[f] !== undefined && !okPhoto(s[f])) return { ok: false, error: `Bad photo link on "${s.title}".` };
     }

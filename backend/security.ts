@@ -1,4 +1,5 @@
 import crypto from 'crypto';
+import { stripTrailing } from './textUtil.js';
 import type { Request, Response, NextFunction, RequestHandler } from 'express';
 
 /**
@@ -189,7 +190,7 @@ export function parseOrigins(raw: string | undefined): string[] {
   if (!raw) return [];
   const out = new Set<string>();
   for (const part of raw.split(',')) {
-    const v = part.trim().replace(/\/+$/, '');
+    const v = stripTrailing(part.trim(), '/');
     if (!v || v === '*') continue;
     try {
       const u = new URL(v);

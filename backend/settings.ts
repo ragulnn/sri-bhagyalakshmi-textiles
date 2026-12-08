@@ -1,6 +1,7 @@
 import { Express, RequestHandler } from 'express';
 import { noopAudit, diffSettings, type AuditLog } from './audit.js';
 import { asyncRoute } from './security.js';
+import { looksLikeEmail } from './textUtil.js';
 import type { Db } from './db.js';
 
 /**
@@ -216,7 +217,7 @@ function build(input: unknown): SiteSettings {
     phones.push({ label, number });
   }
   const email = text(c.email ?? '', 150, 'Email');
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return bad('Enter a valid email or leave it empty.');
+  if (email && !looksLikeEmail(email)) return bad('Enter a valid email or leave it empty.');
 
   /* commerce */
   const mode = m.orderMode ?? d.commerce.orderMode;
