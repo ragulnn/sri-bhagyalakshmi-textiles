@@ -1,25 +1,1143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sri Bhagyalakshmi Textiles — Handloom Sarees</title>
-    <link rel="icon" type="image/png" href="/sbt-logo.png" />
-    <link rel="apple-touch-icon" href="/sbt-logo.png" />
-    <meta name="theme-color" content="#241018" />
-    <meta name="description" content="Authentic South Indian handloom sarees direct from master pit looms in Kanchipuram, Arani, Chettinad, and Balaramapuram." />
-    <meta property="og:title" content="Sri Bhagyalakshmi Textiles — Handloom Sarees" />
-    <meta property="og:description" content="Authentic South Indian handloom sarees direct from master pit looms in Kanchipuram, Arani, Chettinad, and Balaramapuram." />
-    <meta property="og:type" content="website" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-  </head>
-  <body class="bg-[#FAF7F2] text-[#181512] font-sans antialiased selection:bg-[#C89D42]/20 selection:text-[#181512]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='21.5' fill='%23fff' stroke='%23B58922' stroke-width='2.4'/%3E%3Ccircle cx='24' cy='24' r='17.8' fill='none' stroke='%237D171C' stroke-width='1.1' stroke-dasharray='1.8 2.2'/%3E%3Cpath d='M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z' fill='%237D171C'/%3E%3Ctext x='24.2' y='28.6' text-anchor='middle' fill='%23000' font-family='Georgia,serif' font-weight='700' font-size='14.5'%3ESBT%3C/text%3E%3Cpath d='M18.2 34.3Q24 32.8 29.8 34.3' stroke='%23B58922' stroke-width='1.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+ <title>Sri Bhagyalakshmi Textiles — BHAGYA° Pattu & Cotton Sarees</title>
+ <meta name="description" content="Sri Bhagyalakshmi Textiles (BHAGYA°) — Since 2004. Curated South Indian pattu & cotton sarees from Elampillai, Kanchipuram, Dharmavaram and Gadwal." />
+
+ <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans, Inter & JetBrains Mono -->
+ <link rel="preconnect" href="https://fonts.googleapis.com" />
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+ <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@200..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous" />
+
+ <!-- Styles: Tailwind is compiled at build time (npm run build); custom.css holds the page's own rules and loads after it -->
+ <link rel="stylesheet" href="/tailwind.css" />
+ <link rel="stylesheet" href="/css/custom.css" />
+ 
+ 
+
+ <!-- Anime.js v3.2.1 (self-hosted copy, installed from npm) for SplitText Editorial Reveals -->
+ <script src="/vendor/anime.min.js" defer></script>
+
+ </head>
+<body class="bg-white text-black antialiased selection:bg-black selection:text-white">
+
+ <!-- 1. SUNLIT WARM-IVORY CONCENTRIC-RING SVG PRELOADER (#sbtPreloader) -->
+ <div
+ id="sbtPreloader"
+ data-on-click="dismissPreloader"
+ role="status"
+ aria-label="Sri Bhagyalakshmi Textiles Loading"
+ class="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#FAF7F0] px-6 cursor-pointer select-none transition-all duration-700 ease-out"
+ >
+ <div class="relative flex items-center justify-center w-full max-w-[360px] sm:max-w-[420px]">
+ <svg
+ class="w-full h-auto overflow-visible"
+ viewBox="0 0 420 260"
+ fill="none"
+ xmlns="http://www.w3.org/2000/svg"
+ >
+ <g class="sbt-lotus-float">
+ <circle cx="112" cy="18.5" r="2.3" fill="#B58922" />
+ <path
+ class="sbt-lotus-stroke"
+ pathLength="100"
+ d="M112 43.5 C104.2 36.8, 104.2 28.5, 112 23.5 C119.8 28.5, 119.8 36.8, 112 43.5 Z"
+ stroke="#7D171C"
+ stroke-width="1.45"
+ stroke-linecap="round"
+ stroke-linejoin="round"
+ fill="none"
+ />
+ <path
+ class="sbt-lotus-stroke"
+ pathLength="100"
+ d="M112 43.5 C100.5 43.5, 95.8 36.8, 100.5 31.2 C105.4 32.8, 109.5 38.0, 112 43.5"
+ stroke="#7D171C"
+ stroke-width="1.45"
+ stroke-linecap="round"
+ stroke-linejoin="round"
+ fill="none"
+ />
+ <path
+ class="sbt-lotus-stroke"
+ pathLength="100"
+ d="M112 43.5 C123.5 43.5, 128.2 36.8, 123.5 31.2 C118.6 32.8, 114.5 38.0, 112 43.5"
+ stroke="#7D171C"
+ stroke-width="1.45"
+ stroke-linecap="round"
+ stroke-linejoin="round"
+ fill="none"
+ />
+ <path
+ class="sbt-lotus-stroke"
+ pathLength="100"
+ d="M81 37.5 Q96.5 32.0, 112 37.8 T143 36.5"
+ stroke="#B58922"
+ stroke-width="1.35"
+ stroke-linecap="round"
+ fill="none"
+ />
+ <path
+ class="sbt-lotus-stroke"
+ pathLength="100"
+ d="M90 42.0 Q103.5 46.5, 114.5 42.2 T135 41.5"
+ stroke="#7D171C"
+ stroke-width="1.15"
+ stroke-linecap="round"
+ fill="none"
+ />
+ </g>
+
+ <path
+ class="sbt-ring-outer"
+ pathLength="100"
+ d="M 299.99 115.87 A 92 92 0 1 1 271.56 66.63"
+ stroke="#A68128"
+ stroke-width="1.8"
+ stroke-linecap="round"
+ fill="none"
+ />
+ <path
+ class="sbt-ring-middle"
+ pathLength="100"
+ d="M 291.20 123.59 A 82 82 0 1 1 235.34 57.01"
+ stroke="#7D171C"
+ stroke-width="1.3"
+ stroke-linecap="round"
+ fill="none"
+ />
+ <path
+ class="sbt-ring-inner"
+ pathLength="100"
+ d="M 279.86 117.58 A 72 72 0 1 1 248.15 73.94"
+ stroke="#B58922"
+ stroke-width="1.3"
+ stroke-linecap="round"
+ fill="none"
+ />
+
+ <g class="sbt-monogram-group">
+ <rect x="148" y="128.5" width="6.4" height="6.4" fill="#B58922" transform="rotate(45 151.2 131.7)" />
+ <rect x="265.6" y="128.5" width="6.4" height="6.4" fill="#B58922" transform="rotate(45 268.8 131.7)" />
+ <text x="211.5" y="142" text-anchor="middle" fill="#7D171C" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 38px; letter-spacing: 0.08em;">SBT</text>
+ <text x="210.5" y="163" text-anchor="middle" fill="#A68128" style="font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; font-weight: 600; font-size: 9.5px; letter-spacing: 0.34em;">EST. 2004</text>
+ </g>
+ </svg>
+ </div>
+
+ <div class="mt-3 text-center">
+ <p class="sbt-wordmark-reveal font-serif text-[24px] sm:text-[30px] font-semibold uppercase tracking-[0.22em] text-[#5C5852] pl-[0.22em]">
+ SRI BHAGYALAKSHMI
+ </p>
+ <p class="sbt-subtitle-reveal mt-2.5 font-sans text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.32em] text-[#B58922] pl-[0.32em]">
+ TEXTILES &nbsp;&bull;&nbsp; ELAMPILLAI &nbsp;&bull;&nbsp; EST. 2004
+ </p>
+ </div>
+ </div>
+
+ <!-- 2. TOAST NOTIFICATION BANNER -->
+ <div id="toastContainer" class="fixed bottom-5 right-5 z-[95] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+ <!-- 3. STICKY FLOATING GLASS NAVIGATION -->
+ <div id="stickyNav" class="fixed top-3 left-0 right-0 z-[60] px-3 sm:px-6 transition-all duration-300 -translate-y-full opacity-0 pointer-events-none">
+ <nav aria-label="Sticky Navigation" class="max-w-[1320px] mx-auto flex items-center justify-between gap-3 px-3.5 sm:px-5 py-2.5 rounded-full glass-bar">
+ <a href="#top" class="flex items-center gap-3 sm:gap-3.5 group focus:outline-none shrink-0">
+ <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white border border-black/10 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1" />
+ <circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2" />
+ <path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C" />
+ <text x="24.2" y="28.6" text-anchor="middle" fill="#000000" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.03em;">SBT</text>
+ <path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none" />
+ </svg>
+ </div>
+ <div class="leading-none">
+ <span class="block font-serif text-[13px] sm:text-[15.5px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-black">SRI BHAGYALAKSHMI</span>
+ <span class="block font-sans text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.3em] text-neutral-600 mt-1.5">ELAMPILLAI &nbsp;&bull;&nbsp; EST. 2004</span>
+ </div>
+ </a>
+
+ <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-black">
+ <a href="#featured-ring" class="hover:text-sindoor-700 transition">Featured Ring</a>
+ <a href="#collections" class="hover:text-sindoor-700 transition">All Collections</a>
+ <a href="#wholesale" class="hover:text-sindoor-700 transition">Wholesale</a>
+ </div>
+
+ <div class="flex items-center gap-1.5 sm:gap-2.5">
+ <button data-on-click="openSearchModal" title="Search Sarees (⌘K)" class="flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-neutral-50 text-black text-xs font-medium border border-black/10 transition">
+ <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+ </svg>
+ <span class="hidden sm:inline">Search</span>
+ <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-black/5 rounded text-neutral-700">⌘K</kbd>
+ </button>
+
+ <button data-on-click="toggleWishlistDrawer" aria-label="Open Saved Wishlist" class="relative p-2.5 rounded-full bg-white hover:bg-neutral-50 text-black border border-black/10 transition">
+ <svg class="w-4 h-4 text-sindoor-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+ </svg>
+ <span id="stickyWishBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center">0</span>
+ </button>
+
+ <button data-on-click="openAccountModal" class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-neutral-50 text-black text-xs font-medium border border-black/10 transition">
+ <span class="w-2 h-2 rounded-full bg-zari-500"></span>
+ <span class="account-nav-label">Sign In</span>
+ </button>
+
+ <button data-on-click="toggleCartDrawer" class="flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full bg-black hover:bg-neutral-900 text-white font-semibold text-xs sm:text-sm shadow-md transition transform active:scale-95">
+ <svg class="w-4 h-4 text-zari-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+ </svg>
+ <span>Bag (<span class="bag-count-badge text-zari-300">0</span>)</span>
+ </button>
+ </div>
+ </nav>
+ </div>
+
+ <!-- 4. MAIN STOREFRONT CONTAINER -->
+ <div id="storefrontView" class="min-h-screen flex flex-col bg-white">
+
+ <!-- SECTION A: PURE WHITE FRAMELESS HERO WITH SUBTLE AMBIENT BACKGROUND EFFECTS -->
+ <header id="top" class="relative w-full overflow-hidden bg-white pt-3 sm:pt-5 pb-6">
+
+ <!-- Subtle Warp-and-Weft Hairline Grid Background -->
+ <div aria-hidden="true" class="hero-loom-grid pointer-events-none absolute inset-0 z-0"></div>
+
+ <!-- Soft Ambient Floating Light Orbs (Mouse-Interactive Parallax Layer) -->
+ <div id="heroAmbientParallax" aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 transition-transform duration-300 ease-out">
+ <div class="hero-orb-gold absolute -top-24 left-[8%] w-[460px] h-[460px] rounded-full blur-2xl"></div>
+ <div class="hero-orb-sindoor absolute top-[18%] right-[6%] w-[440px] h-[440px] rounded-full blur-2xl"></div>
+ <div class="hero-orb-gold absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[620px] h-[340px] rounded-full blur-2xl"></div>
+ </div>
+
+ <!-- Subtle Corner Telemetry Labels -->
+ <div aria-hidden="true" class="hidden xl:block absolute left-10 top-36 z-10 text-[10px] font-mono uppercase tracking-[0.3em] text-neutral-500 pointer-events-none">
+ THE LOOM — <span id="heroLoomCountTag" class="text-black font-semibold">8 HEIRLOOMS</span>
+ </div>
+
+
+ <div class="relative z-10 max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col justify-between min-h-[820px] sm:min-h-[880px] lg:min-h-[930px]">
+
+ <!-- TOP FROSTED GLASS NAVIGATION BAR -->
+ <nav aria-label="Primary Navigation" class="flex items-center justify-between gap-3 px-3.5 sm:px-5 py-2.5 rounded-full glass-bar">
+ <a href="#top" data-on-click="closeHeroDetail" class="flex items-center gap-3 sm:gap-3.5 group focus:outline-none shrink-0">
+ <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white border border-black/10 flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1" />
+ <circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2" />
+ <path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C" />
+ <text x="24.2" y="28.6" text-anchor="middle" fill="#000000" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.03em;">SBT</text>
+ <path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none" />
+ </svg>
+ </div>
+ <div class="leading-none">
+ <span class="block font-serif text-[13px] sm:text-[16px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-black">SRI BHAGYALAKSHMI</span>
+ <span class="block font-sans text-[8px] sm:text-[9.5px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.3em] text-neutral-600 mt-1.5">ELAMPILLAI &nbsp;&bull;&nbsp; EST. 2004</span>
+ </div>
+ </a>
+
+ <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-black">
+ <a href="#featured-ring" class="hover:text-sindoor-700 transition">Featured Ring</a>
+ <a href="#collections" class="hover:text-sindoor-700 transition">All Collections</a>
+ <a href="#wholesale" class="hover:text-sindoor-700 transition">Wholesale</a>
+ </div>
+
+ <div class="flex items-center gap-1.5 sm:gap-2.5">
+ <button
+ data-on-click="openSearchModal"
+ title="Search Sarees (⌘K)"
+ class="flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-neutral-50 text-black text-xs font-medium border border-black/10 transition"
+ >
+ <svg class="w-4 h-4 text-black" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+ </svg>
+ <span class="hidden sm:inline">Search</span>
+ <kbd class="hidden md:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-black/5 rounded text-neutral-700 border border-black/10">⌘K</kbd>
+ </button>
+
+ <button
+ data-on-click="toggleWishlistDrawer"
+ aria-label="Open Saved Wishlist"
+ class="relative p-2.5 rounded-full bg-white hover:bg-neutral-50 text-black border border-black/10 transition"
+ >
+ <svg class="w-4 h-4 text-sindoor-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+ </svg>
+ <span id="wishlistBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-black text-white text-[10px] font-bold flex items-center justify-center border border-white">0</span>
+ </button>
+
+ <button
+ id="accountNavBtn"
+ data-on-click="openAccountModal"
+ class="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-full bg-white hover:bg-neutral-50 text-black text-xs font-medium border border-black/10 transition"
+ >
+ <span class="w-2 h-2 rounded-full bg-zari-500"></span>
+ <span id="accountNavLabel" class="account-nav-label">Sign In</span>
+ </button>
+
+ <button
+ id="heroBagBtn"
+ data-on-click="toggleCartDrawer"
+ class="flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-black/10 transition transform active:scale-95"
+ >
+ <svg class="w-4 h-4 text-zari-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+ <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z" />
+ </svg>
+ <span>Bag (<span id="bagCountBadge" class="bag-count-badge text-zari-300">0</span>)</span>
+ </button>
+ </div>
+ </nav>
+
+ <!-- CENTER STACKED EDITORIAL DISPLAY TYPOGRAPHY & PRIMARY CTA -->
+ <div class="max-w-4xl mx-auto text-center mt-8 sm:mt-10 px-2">
+ <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill text-black text-xs sm:text-sm font-semibold tracking-wide mb-4">
+ <span class="w-2 h-2 rounded-full bg-sindoor-700 animate-pulse"></span>
+ <span>Since 2004 • Pattu & Cotton Sarees</span>
+ </div>
+
+ <h1 id="heroHeadline" class="font-serif font-bold text-black uppercase tracking-[0.03em] leading-[0.96] text-4xl sm:text-6xl lg:text-[74px]">
+ SRI BHAGYALAKSHMI<br />
+ <span class="text-black">TEXTILES</span>
+ </h1>
+
+ <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+ <a
+ href="#collections"
+ class="px-8 py-3.5 rounded-full bg-black text-white hover:bg-neutral-900 font-semibold text-sm tracking-wide shadow-xl shadow-black/15 transition transform hover:-translate-y-0.5 inline-flex items-center gap-2"
+ >
+ <span>Explore Weaves</span>
+ <span class="text-zari-300">→</span>
+ </a>
+ </div>
+ </div>
+
+ <!-- CONTINUOUS 360° REVOLVING 3D ELLIPTICAL SAREE RING STAGE -->
+ <div id="featured-ring" class="relative mt-4 sm:mt-6">
+ <div
+ id="heroRingStage"
+ class="ring-stage-wrap relative w-full h-[390px] sm:h-[460px] lg:h-[510px] cursor-grab active:cursor-grabbing"
+ aria-label="360-degree Revolving Sarees Showcase"
+ >
+ <!-- Subtle Concentric Silk-Ripple Rings & Golden Zari Sparkle Motes Behind Ring -->
+ <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-visible">
+ <div class="silk-ripple-ring w-[310px] h-[310px] sm:w-[440px] sm:h-[440px] lg:w-[500px] lg:h-[500px]"></div>
+ <div class="silk-ripple-ring w-[460px] h-[460px] sm:w-[680px] sm:h-[680px] lg:w-[780px] lg:h-[780px]" style="animation-delay: -2.4s; border-color: rgba(0, 0, 0, 0.055);"></div>
+ <div class="silk-ripple-ring w-[620px] h-[620px] sm:w-[920px] sm:h-[920px] lg:w-[1060px] lg:h-[1060px]" style="animation-delay: -4.6s; border-color: rgba(212, 168, 56, 0.14);"></div>
+
+ <!-- Delicate Floating Golden Zari Sparkle Motes -->
+ <span class="zari-mote w-2 h-2 left-[24%] top-[24%]" style="animation-delay: 0s;"></span>
+ <span class="zari-mote w-1.5 h-1.5 left-[74%] top-[22%]" style="animation-delay: 1.2s;"></span>
+ <span class="zari-mote w-2.5 h-2.5 left-[34%] top-[72%]" style="animation-delay: 2.1s;"></span>
+ <span class="zari-mote w-2 h-2 left-[66%] top-[70%]" style="animation-delay: 3.4s;"></span>
+ <span class="zari-mote w-1.5 h-1.5 left-[50%] top-[14%]" style="animation-delay: 1.7s;"></span>
+ </div>
+
+ <div
+ id="heroRingShadow"
+ aria-hidden="true"
+ class="pointer-events-none absolute left-1/2 bottom-3 -translate-x-1/2 w-[68%] max-w-[680px] h-10 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.14)_0%,rgba(0,0,0,0.04)_55%,transparent_75%)] blur-sm transition-transform duration-500"
+ ></div>
+
+ <div id="heroRingNodes" class="absolute inset-0"></div>
+
+ <!-- INLINE GLASSMORPHIC PRODUCT SPOTLIGHT PANEL -->
+ <div
+ id="heroInlineSpotlight"
+ aria-live="polite"
+ class="hidden opacity-0 pointer-events-none transition-all duration-500 absolute z-50 right-2 sm:right-6 lg:right-12 top-1/2 -translate-y-1/2 w-[92%] sm:w-[390px] lg:w-[420px] rounded-[26px] glass-panel p-5 sm:p-6 text-left"
+ >
+ <button
+ type="button"
+ id="heroSpotlightCloseBtn"
+ data-on-click="closeHeroDetail"
+ aria-label="Close saree spotlight"
+ class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white hover:bg-black hover:text-white text-black border border-black/10 flex items-center justify-center text-xs font-bold shadow-sm transition"
+ >
+ ✕
+ </button>
+
+ <div id="spotCat" class="text-[10px] font-mono uppercase tracking-[0.22em] text-sindoor-700 font-semibold">
+ KANCHIPURAM · SAREE ID: SBT-KC-4101
+ </div>
+ <h2 id="spotTitle" class="font-serif text-2xl sm:text-3xl font-bold text-black mt-1 leading-tight pr-7">
+ Sindoor Bridal Temple Korvai
+ </h2>
+ <div class="flex items-center gap-2 mt-1.5">
+ <span id="spotPrice" class="font-serif text-xl font-bold text-black">₹24,800</span>
+ <span class="text-neutral-300">•</span>
+ <span id="spotColourLabel" class="text-xs font-semibold text-neutral-700">Sindoor Crimson</span>
+ </div>
+
+ <div class="mt-4">
+ <span class="block text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-2">Choose Saree Tone:</span>
+ <div id="spotSwatches" role="radiogroup" aria-label="Saree Colourway" class="flex items-center gap-3"></div>
+ </div>
+
+ <div class="mt-5 pt-3.5 border-t border-black/10 flex items-center gap-2.5">
+ <button
+ type="button"
+ id="spotAddBtn"
+ data-on-click="heroSpotlightAddToBag"
+ class="flex-1 py-2.5 px-4 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold tracking-wider uppercase shadow-md transition transform active:scale-95"
+ >
+ ADD TO BAG →
+ </button>
+ <button
+ type="button"
+ id="spotModalBtn"
+ class="py-2.5 px-4 rounded-full bg-white hover:bg-neutral-50 text-black border border-black/10 text-xs font-semibold transition"
+ >
+ Full Specs
+ </button>
+ </div>
+ </div>
+ </div>
+
+ <div class="mt-2 flex flex-wrap items-center justify-between gap-4 px-1 sm:px-3">
+ <div class="inline-flex items-center gap-3.5 px-4 py-2 rounded-2xl glass-pill">
+ <div class="font-inter text-2xl sm:text-3xl font-light tracking-tight text-black h-[1.1em] overflow-hidden leading-none">
+ <span id="heroIdxNum" class="idx-num-roller">01</span>
+ </div>
+ <span class="w-px h-7 bg-black/20"></span>
+ <div class="text-[10px] font-mono uppercase tracking-[0.22em] text-black leading-snug">
+ <span id="heroIdxLabelTop" class="block font-semibold text-black">KANCHIPURAM</span>
+ <span id="heroIdxLabelSub" class="block text-neutral-500">COLLECTION</span>
+ </div>
+ </div>
+
+ <div class="flex items-center gap-3 px-4 py-2 rounded-full glass-pill">
+ <button
+ type="button"
+ data-on-click="nudgeHeroRing" data-args-click='[-1]'
+ aria-label="Revolve ring left"
+ class="w-7 h-7 rounded-full bg-white hover:bg-black hover:text-white text-black border border-black/10 flex items-center justify-center text-sm font-bold transition"
+ >
+ ‹
+ </button>
+ <div id="heroRingDots" class="flex items-center gap-2 flex-wrap justify-center"></div>
+ <button
+ type="button"
+ data-on-click="nudgeHeroRing" data-args-click='[1]'
+ aria-label="Revolve ring right"
+ class="w-7 h-7 rounded-full bg-white hover:bg-black hover:text-white text-black border border-black/10 flex items-center justify-center text-sm font-bold transition"
+ >
+ ›
+ </button>
+ </div>
+
+ <div class="hidden md:flex items-center gap-2 px-4 py-2 rounded-full glass-pill text-[10px] font-mono uppercase tracking-[0.22em] text-neutral-700">
+ <span>Drag Ring to Spin • Click Saree to Inspect</span>
+ </div>
+ </div>
+ </div>
+ </div>
+ </header>
+
+ <!-- Trust strip removed as requested -->
+
+ <!-- SECTION C: FILTERABLE & SEARCHABLE COLLECTION -->
+ <section id="collections" class="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pb-24">
+ <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+ <div>
+ <span class="text-xs font-mono uppercase tracking-[0.22em] text-sindoor-700 font-semibold">Curated Archive</span>
+ <h2 class="font-serif text-3xl sm:text-5xl font-bold text-black mt-1.5">
+ Pattu &amp; Cotton Sarees
+ </h2>
+ <p class="text-sm sm:text-base text-neutral-700 mt-2 max-w-xl">
+ Filter by collection, bridal zari weight, or cotton craft. Click any drape to inspect Saree ID, colorway swatches, and weave specifications.
+ </p>
+ </div>
+
+ <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+ <div class="relative">
+ <input
+ id="catalogSearchInput"
+ type="text"
+ data-on-input="handleCatalogSearch" data-args-input='[{"$":"value"}]'
+ placeholder="Search Kanchipuram, Cotton, Saree ID..."
+ class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-full glass-pill text-sm text-black placeholder:text-neutral-400 focus:outline-none focus:border-black"
+ />
+ <svg class="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+ </svg>
+ </div>
+ </div>
+ </div>
+
+ <div id="categoryFilterBar" class="flex flex-wrap items-center gap-2 mb-4"></div>
+      <div id="colourFilterBar" class="mb-8"></div>
+ <div id="sareeCatalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+ <div id="catalogPagination" class="mt-10 flex flex-col items-center gap-3"></div>
+ </section>
+
+ <!-- WHOLESALE SECTION -->
+ <section id="wholesale" class="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+ <div class="rounded-[28px] bg-black text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+ <div class="lg:col-span-5 p-8 sm:p-10 flex flex-col justify-center">
+ <span class="text-xs font-mono uppercase tracking-[0.22em] text-zari-300 font-semibold">For Retailers &amp; Boutiques</span>
+ <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-2 leading-tight">Wholesale Customers</h2>
+ <p class="text-sm sm:text-base text-neutral-300 mt-4 leading-relaxed">Sri Bhagyalakshmi Textiles supplies curated sarees to shops, boutiques and resellers across India at competitive wholesale rates.</p>
+ <ul class="mt-6 space-y-3 text-sm text-neutral-200">
+ <li class="flex gap-3"><span class="text-zari-300">&#10003;</span> Competitive wholesale pricing</li>
+ <li class="flex gap-3"><span class="text-zari-300">&#10003;</span> Bulk orders from Kanchipuram, Elampillai, Dharmavaram, Gadwal &amp; Cotton</li>
+ <li class="flex gap-3"><span class="text-zari-300">&#10003;</span> Repeat-order support for regular buyers</li>
+ </ul>
+ </div>
+ <div class="lg:col-span-7 p-6 sm:p-10 bg-white text-black">
+ <h3 class="font-serif text-2xl font-bold">Send a wholesale enquiry</h3>
+ <p class="text-xs text-neutral-500 mt-1">Your details open in WhatsApp so our team can reply with the catalogue and rates.</p>
+ <form data-on-submit="submitWholesaleEnquiry" data-args-submit='[{"$":"event"}]' class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+ <input id="wsName" required placeholder="Your name" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <input id="wsBusiness" required placeholder="Shop / business name" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <input id="wsCity" required placeholder="City / State" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <input id="wsPhone" required type="tel" placeholder="Phone / WhatsApp number" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <select id="wsCategory" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black bg-white">
+ <option>All collections</option><option>Kanchipuram</option><option>Elampillai</option><option>Dharmavaram</option><option>Gadwal</option><option>Cotton</option>
+ </select>
+ <select id="wsQty" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black bg-white">
+ <option>10 - 25 sarees</option><option>25 - 50 sarees</option><option>50 - 100 sarees</option><option>100+ sarees</option>
+ </select>
+ <textarea id="wsNote" rows="3" placeholder="Anything else? (colours, budget, occasion...)" class="sm:col-span-2 px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black"></textarea>
+ <button type="submit" class="sbt-wholesale-submit sm:col-span-2 py-3.5 rounded-full bg-black hover:bg-neutral-800 text-white font-semibold transition"><svg class="sbt-wa-icon w-5 h-5 shrink-0 text-zari-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.4z"/></svg><span>Send Enquiry on WhatsApp</span></button>
+ </form>
+ </div>
+ </div>
+ </section>
+
+ <!-- REVIEWS & RECOMMENDATIONS -->
+ <section id="reviews" class="w-full max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 pb-16 sm:pb-24">
+ <div class="rounded-[28px] border border-black/10 bg-white shadow-glass overflow-hidden">
+ <div class="grid grid-cols-1 lg:grid-cols-12">
+ <div class="lg:col-span-5 p-8 sm:p-10 bg-white border-b lg:border-b-0 lg:border-r border-black/10 flex flex-col justify-center">
+ <span class="text-xs font-mono uppercase tracking-[0.22em] text-black font-semibold">Customer voice</span>
+ <h2 class="font-serif text-3xl sm:text-4xl font-bold text-black mt-2 leading-tight">Reviews &amp; Recommendations</h2>
+ <p class="text-sm text-neutral-600 mt-3 leading-relaxed">Share how your saree felt on the day, or suggest a colour, weave, or collection you would like us to stock next.</p>
+ <ul class="mt-6 space-y-3 text-sm text-neutral-700">
+ <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3">
+  <span class="text-black font-bold leading-relaxed">01</span>
+  <span class="min-w-0 leading-relaxed">Mention the <strong>Saree ID</strong> from the product card or tag.</span>
+ </li>
+ <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3">
+  <span class="text-black font-bold leading-relaxed">02</span>
+  <span class="min-w-0 leading-relaxed">Leave a short review or a product recommendation.</span>
+ </li>
+ <li class="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-x-3">
+  <span class="text-black font-bold leading-relaxed">03</span>
+  <span class="min-w-0 leading-relaxed">We receive it on <strong>WhatsApp</strong> and can reply to your email.</span>
+ </li>
+ </ul>
+ <p class="mt-6 text-xs text-neutral-500 break-words">Contact email: <a id="publicContactEmail" href="mailto:hello@sribhagyalakshmitextiles.com" class="font-semibold text-black hover:underline break-all">hello@sribhagyalakshmitextiles.com</a></p>
+ </div>
+ <div class="lg:col-span-7 p-6 sm:p-10">
+ <form data-on-submit="submitReviewOrRecommendation" data-args-submit='[{"$":"event"}]' class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+ <div class="sm:col-span-2 flex flex-wrap gap-2">
+ <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 cursor-pointer has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black transition">
+ <input type="radio" name="reviewType" value="review" checked class="sr-only" />
+ <span class="text-xs font-semibold">Product review</span>
+ </label>
+ <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-black/10 cursor-pointer has-[:checked]:bg-black has-[:checked]:text-white has-[:checked]:border-black transition">
+ <input type="radio" name="reviewType" value="recommendation" class="sr-only" />
+ <span class="text-xs font-semibold">Recommendation</span>
+ </label>
+ </div>
+ <input id="rvName" required placeholder="Your name" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <input id="rvEmail" required type="email" placeholder="Your email" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <input id="rvSareeId" placeholder="Saree ID (e.g. SBT-KC-2026-4101)" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black font-mono text-xs sm:text-sm" />
+ <input id="rvPhone" type="tel" placeholder="Phone / WhatsApp (optional)" class="px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black" />
+ <div class="sm:col-span-2">
+ <label class="block text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Rating (reviews)</label>
+ <div class="flex items-center gap-1.5" id="rvStars">
+ <button type="button" data-star="1" data-on-click="setReviewRating" data-args-click='[1]' class="rv-star text-2xl text-zari-400 leading-none">★</button>
+ <button type="button" data-star="2" data-on-click="setReviewRating" data-args-click='[2]' class="rv-star text-2xl text-zari-400 leading-none">★</button>
+ <button type="button" data-star="3" data-on-click="setReviewRating" data-args-click='[3]' class="rv-star text-2xl text-zari-400 leading-none">★</button>
+ <button type="button" data-star="4" data-on-click="setReviewRating" data-args-click='[4]' class="rv-star text-2xl text-neutral-300 leading-none">★</button>
+ <button type="button" data-star="5" data-on-click="setReviewRating" data-args-click='[5]' class="rv-star text-2xl text-neutral-300 leading-none">★</button>
+ <span id="rvRatingLabel" class="ml-2 text-xs text-neutral-500">3 / 5</span>
+ </div>
+ </div>
+ <textarea id="rvMessage" required rows="4" placeholder="Your review of this saree, or a recommendation (colour, weave, collection you wish we carried…)" class="sm:col-span-2 px-4 py-3 rounded-xl border border-neutral-300 focus:outline-none focus:border-black"></textarea>
+ <button type="submit" class="sm:col-span-2 py-3.5 rounded-full bg-black hover:bg-neutral-900 text-white border border-black font-semibold transition flex items-center justify-center gap-2">
+ <svg class="w-4 h-4 text-zari-300" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.9 11.9 0 0 0 12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6A12 12 0 0 0 12 24c6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.5-8.5zM12 22c-1.8 0-3.6-.5-5.1-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.9 9.9 0 0 1 2 12C2 6.5 6.5 2 12 2s10 4.5 10 10-4.5 10-10 10zm5.5-7.5c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 1.8.8 2.5.9 3.4.7.5-.1 1.8-.7 2-1.4s.2-1.3.2-1.4c-.1-.1-.3-.2-.6-.4z"/></svg>
+ Send on WhatsApp
+ </button>
+ <p class="sm:col-span-2 text-[11px] text-neutral-500 text-center">Opens WhatsApp with your message ready — no account required on this site.</p>
+ </form>
+ </div>
+ </div>
+ </div>
+ </section>
+
+ <!-- FOOTER -->
+ <footer id="contact" class="mt-auto border-t border-black/10 bg-neutral-50 text-neutral-700">
+ <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+ <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-black/10">
+ <div class="md:col-span-2">
+ <div class="flex items-center gap-3">
+ <div class="relative w-11 h-11 rounded-full bg-white border border-black/10 flex items-center justify-center shadow-xs shrink-0">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1" />
+ <circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2" />
+ <path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C" />
+ <text x="24.2" y="28.6" text-anchor="middle" fill="#000000" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.03em;">SBT</text>
+ <path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none" />
+ </svg>
+ </div>
+ <div>
+ <h3 class="font-serif text-xl font-bold text-black">Sri Bhagyalakshmi Textiles</h3>
+ <p class="text-xs text-neutral-500 mt-0.5">
+ <span class="inline-flex items-center gap-1.5">
+ <span class="w-1.5 h-1.5 rounded-full bg-sindoor-700"></span>
+ <span class="font-mono uppercase tracking-[0.18em] text-[10px] text-sindoor-700 font-semibold">Since 2004</span>
+ </span>
+ <span class="text-neutral-400 mx-1.5">·</span>
+ <span>Elampillai, Salem</span>
+ </p>
+ </div>
+ </div>
+ </div>
+
+ <div>
+ <h4 class="text-xs font-mono uppercase tracking-widest text-black font-semibold mb-3">Collections</h4>
+ <ul class="space-y-2 text-sm text-neutral-600">
+ <li><a href="#collections" data-on-click="filterByCategory" data-args-click='["Kanchipuram"]' class="hover:text-black">Kanchipuram Bridal Korvai</a></li>
+ <li><a href="#collections" data-on-click="filterByCategory" data-args-click='["Elampillai"]' class="hover:text-black">Elampillai Soft Pattu</a></li>
+ <li><a href="#collections" data-on-click="filterByCategory" data-args-click='["Dharmavaram"]' class="hover:text-black">Dharmavaram Temple Zari</a></li>
+ <li><a href="#collections" data-on-click="filterByCategory" data-args-click='["Gadwal"]' class="hover:text-black">Gadwal Kuttu Silk</a></li>
+ <li><a href="#collections" data-on-click="filterByCategory" data-args-click='["Cotton"]' class="hover:text-black">Cotton Sarees</a></li>
+ <li><a href="#wholesale" class="hover:text-black font-semibold">Wholesale Enquiries</a></li>
+ </ul>
+ </div>
+
+ <div>
+ <h4 class="text-xs font-mono uppercase tracking-widest text-black font-semibold mb-3">Stay Connected</h4>
+ <div class="flex items-center gap-3 mb-4">
+ <a href="https://www.instagram.com/sribhagyalakshmitextiles" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 rounded-xl border border-black/15 hover:border-black hover:bg-black hover:text-white text-black flex items-center justify-center transition">
+ <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+ </a>
+ <a href="https://www.youtube.com/results?search_query=Bhagya+Lakshmi+Ellampillai" target="_blank" rel="noopener" aria-label="YouTube" class="w-11 h-11 rounded-xl border border-black/15 hover:border-black hover:bg-black hover:text-white text-black flex items-center justify-center transition">
+ <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></svg>
+ </a>
+ </div>
+ <ul class="space-y-2.5 text-sm text-neutral-600">
+ <li><a href="https://www.instagram.com/sribhagyalakshmitextiles" target="_blank" rel="noopener" class="font-semibold text-sindoor-700 hover:underline">@sribhagyalakshmitextiles</a> <span class="text-neutral-400">&middot; Instagram</span></li>
+ <li><span class="font-semibold text-black">Bhagya Lakshmi Ellampillai</span> <span class="text-neutral-400">&middot; YouTube</span></li>
+ <li class="flex items-center gap-2.5 pt-1">
+ <svg class="w-4 h-4 text-sindoor-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2.3a1 1 0 0 1 1 .8l.9 3.6a1 1 0 0 1-.4 1L7.4 9.6a12 12 0 0 0 7 7l1.2-1.4a1 1 0 0 1 1-.4l3.6.9a1 1 0 0 1 .8 1V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5Z"/></svg>
+ <a href="tel:+917358656601" class="font-mono text-black hover:underline">7358656601</a>
+ </li>
+ <li class="flex items-center gap-2.5">
+ <svg class="w-4 h-4 text-sindoor-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2.3a1 1 0 0 1 1 .8l.9 3.6a1 1 0 0 1-.4 1L7.4 9.6a12 12 0 0 0 7 7l1.2-1.4a1 1 0 0 1 1-.4l3.6.9a1 1 0 0 1 .8 1V19a2 2 0 0 1-2 2A16 16 0 0 1 3 5Z"/></svg>
+ <span><a href="tel:+918072951729" class="font-mono text-black hover:underline">8072951729</a> <span class="text-neutral-400">(online orders)</span></span>
+ </li>
+ <li class="flex items-center gap-2.5">
+ <svg class="w-4 h-4 text-sindoor-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+ Elampillai, Salem, Tamil Nadu
+ </li>
+ <li class="flex items-center gap-2.5">
+ <svg class="w-4 h-4 text-sindoor-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+ <a id="footerContactEmail" href="mailto:hello@sribhagyalakshmitextiles.com" class="font-semibold text-sindoor-700 hover:underline break-all">hello@sribhagyalakshmitextiles.com</a>
+ </li>
+ <li class="flex items-center gap-2.5">
+ <a id="publicWhatsappJoinLink" href="#" target="_blank" rel="noopener" class="hidden font-semibold text-sindoor-700 hover:underline break-all">Join our WhatsApp</a>
+ </li>
+ </ul>
+ </div>
+ </div>
+
+ <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500">
+ <p>© 2004–2026 Sri Bhagyalakshmi Textiles. All Rights Reserved.</p>
+ </div>
+ </div>
+ </footer>
+ </div>
+
+ <a id="floatingWhatsappJoinTab" href="#" target="_blank" rel="noopener noreferrer"
+    aria-label="Join our WhatsApp group"
+    class="hidden fixed bottom-5 right-5 z-[70] items-center gap-2.5 rounded-full bg-black px-4 py-3 text-sm font-semibold text-white shadow-xl ring-2 ring-zari-400/80 transition hover:-translate-y-1 focus:outline-none focus:ring-4 focus:ring-zari-400/40 whatsapp-join-tab">
+   <svg class="h-5 w-5 shrink-0 text-zari-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.5 0 .15 5.34.15 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.27-1.64a11.9 11.9 0 0 0 5.8 1.48h.01C18.65 23.84 24 18.5 24 11.92c0-3.18-1.24-6.17-3.48-8.44ZM12.08 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.72.98.99-3.63-.23-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.46 4.44-9.9 9.9-9.9a9.83 9.83 0 0 1 7 2.9 9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.9-9.91 9.9Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+   <span class="whatsapp-join-label">Join WhatsApp</span>
+ </a>
+
+ <!-- 5. SIMPLIFIED SAREE DETAIL MODAL -->
+ <div id="sareeDetailModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-3 sm:p-6 bg-black/65 backdrop-blur-md">
+ <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[28px] bg-white border border-black/10 shadow-2xl">
+ <button type="button" class="sbt-mobile-back" data-on-click="closeSareeModal" aria-label="Back to products"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18 9 12l6-6"/></svg><span>Back</span></button>
+ <button
+ data-on-click="closeSareeModal"
+ aria-label="Close Saree Details"
+ class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-white/95 hover:bg-black hover:text-white text-black border border-black/8 shadow-md flex items-center justify-center transition"
+ >
+ ✕
+ </button>
+ <div id="sareeDetailContent" class="grid grid-cols-1 md:grid-cols-12"></div>
+ </div>
+ </div>
+
+ <!-- 6. SLIDE-OVER SHOPPING BAG & WHATSAPP CHECKOUT DRAWER -->
+ <div id="cartDrawerBackdrop" data-on-click="toggleCartDrawer" data-args-click='[false]' class="fixed inset-0 z-[85] hidden bg-black/55 backdrop-blur-xs"></div>
+ <aside id="cartDrawer" class="fixed top-0 right-0 z-[86] h-full w-full max-w-md bg-[#FDFBF7]/95 backdrop-blur-xl shadow-2xl border-l border-white/70 transform translate-x-full transition-transform duration-300 flex flex-col">
+ <div class="px-5 py-4 border-b border-stone-900/10 flex items-center justify-between gap-3 bg-white/80">
+ <div class="sbt-mobile-overlay-head">
+ <button type="button" class="sbt-mobile-back" data-on-click="mobileBackToStore" aria-label="Back to shopping"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6M9 12h12"/></svg><span>Back</span></button>
+ <div class="min-w-0">
+ <h3 class="font-serif text-2xl font-bold text-stone-900">Your Silk Bag</h3>
+ <p class="text-xs text-stone-500">Insured pan-India dispatch with Saree ID tag</p>
+ </div>
+ </div>
+ <button data-on-click="toggleCartDrawer" data-args-click='[false]' class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700">✕</button>
+ </div>
+
+ <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+ <div class="p-5 bg-white/85 border-t border-stone-900/10 space-y-3.5">
+ <div>
+ <div class="flex items-center justify-between mb-1">
+ <label for="checkoutAddressInput" class="text-xs font-mono uppercase tracking-wider text-stone-500">Delivery Address</label>
+ <button data-on-click="openAccountModal" class="text-xs text-sindoor-700 font-semibold hover:underline">+ Saved Addresses</button>
+ </div>
+ <textarea
+ id="checkoutAddressInput"
+ rows="2"
+ placeholder="Enter full name, street address, city & PIN code..."
+ class="w-full rounded-xl border border-stone-300 px-3 py-2 text-xs text-stone-800 focus:outline-none focus:border-sindoor-700"
+ ></textarea>
+ </div>
+
+ <div class="flex items-center justify-between text-sm pt-1">
+ <span class="text-stone-600">Total Insured Value</span>
+ <span id="cartTotalAmount" class="font-serif text-2xl font-bold text-stone-900">₹0</span>
+ </div>
+
+ <button
+ data-on-click="proceedToWhatsAppCheckout"
+ class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-[#7b252b] to-[#581016] hover:brightness-110 text-white ring-1 ring-zari-400/50 font-semibold text-sm shadow-lg flex items-center justify-center gap-2 transition"
+ >
+ <span>Order via WhatsApp Concierge</span>
+ <span>→</span>
+ </button>
+ </div>
+ </aside>
+
+ <!-- 7. WISHLIST SLIDE-OVER DRAWER -->
+ <div id="wishlistBackdrop" data-on-click="toggleWishlistDrawer" data-args-click='[false]' class="fixed inset-0 z-[85] hidden bg-black/55 backdrop-blur-xs"></div>
+ <aside id="wishlistDrawer" class="fixed top-0 right-0 z-[86] h-full w-full max-w-md bg-[#FDFBF7]/95 backdrop-blur-xl shadow-2xl border-l border-white/70 transform translate-x-full transition-transform duration-300 flex flex-col">
+ <div class="px-5 py-4 border-b border-stone-900/10 flex items-center justify-between gap-3 bg-white/80">
+ <div class="sbt-mobile-overlay-head">
+ <button type="button" class="sbt-mobile-back" data-on-click="mobileBackToStore" aria-label="Back to shopping"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6M9 12h12"/></svg><span>Back</span></button>
+ <div class="min-w-0">
+ <h3 class="font-serif text-2xl font-bold text-stone-900">Saved Heirlooms</h3>
+ <p class="text-xs text-stone-500">Your curated wishlist</p>
+ </div>
+ </div>
+ <button data-on-click="toggleWishlistDrawer" data-args-click='[false]' class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700">✕</button>
+ </div>
+ <div id="wishlistItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+ </aside>
+
+ <!-- 8. QUICK SEARCH MODAL (⌘K / Ctrl+K) -->
+ <div id="searchModal" class="fixed inset-0 z-[90] hidden items-start justify-center pt-16 sm:pt-24 px-4 bg-black/65 backdrop-blur-md">
+ <div class="w-full max-w-xl rounded-3xl bg-[#FDFBF7]/95 backdrop-blur-xl border border-white/80 shadow-2xl overflow-hidden">
+ <div class="p-3 sm:p-4 border-b border-stone-200 flex items-center gap-2.5 bg-white/80">
+ <button type="button" class="sbt-mobile-back" data-on-click="mobileBackToStore" aria-label="Back to shopping"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6M9 12h12"/></svg><span>Back</span></button>
+ <svg class="w-5 h-5 text-sindoor-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+ <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" stroke-linecap="round" />
+ </svg>
+ <input
+ id="quickSearchModalInput"
+ type="text"
+ data-on-input="renderQuickSearchResults" data-args-input='[{"$":"value"}]'
+ placeholder="Type weave, cluster, fabric, or Saree ID..."
+ class="flex-1 text-sm sm:text-base text-stone-900 bg-transparent focus:outline-none"
+ />
+ <button data-on-click="closeSearchModal" class="px-2.5 py-1 rounded-lg bg-stone-100 text-xs font-mono text-stone-600">ESC</button>
+ </div>
+ <div id="quickSearchResults" class="max-h-80 overflow-y-auto p-3 space-y-2"></div>
+ </div>
+ </div>
+
+ <!-- 9. CUSTOMER ACCOUNT & OAUTH SIGN-IN MODAL -->
+ <div id="accountModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+ <div class="relative w-full max-w-md rounded-[28px] bg-[#FDFBF7]/95 backdrop-blur-xl border border-white/80 shadow-2xl p-6 sm:p-8">
+ <button type="button" class="sbt-mobile-back" data-on-click="closeAccountModal" aria-label="Back to shopping"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6"/></svg><span>Back</span></button>
+ <button data-on-click="closeAccountModal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-stone-700">✕</button>
+
+ <div id="accountSignedOutView">
+ <div class="w-12 h-12 rounded-full bg-white border border-black/10 flex items-center justify-center shadow-xs mb-4">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+ <circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1" />
+ <circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2" />
+ <path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C" />
+ <text x="24.2" y="28.6" text-anchor="middle" fill="#000000" style="font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 14.5px; letter-spacing: 0.03em;">SBT</text>
+ <path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none" />
+ </svg>
+ </div>
+ <h3 class="font-serif text-3xl font-bold text-stone-900">Patron Atelier Account</h3>
+ <p class="text-xs text-stone-600 mt-1">Sign in to save delivery addresses, track orders &amp; sync your wishlist.</p>
+
+ <form id="patronAuthForm" data-on-submit="handlePatronAuth" data-args-submit='[{"$":"event"}]' class="mt-5 space-y-3">
+ <div id="patronNameWrap" class="hidden"><input id="patronNameInput" type="text" autocomplete="name" maxlength="100" placeholder="Full Name (e.g., Meenakshi Sundaram)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-sindoor-700" /></div>
+ <input id="patronPhoneInput" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="20" placeholder="Mobile number (10 digits)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-sindoor-700" />
+ <div id="patronEmailWrap" class="hidden"><input id="patronEmailInput" type="email" autocomplete="email" maxlength="150" placeholder="Email address (optional)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-sindoor-700" /></div>
+ <input id="patronPasswordInput" type="password" autocomplete="current-password" required minlength="8" maxlength="200" placeholder="Password (at least 8 characters)" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-300 text-sm focus:outline-none focus:border-sindoor-700" />
+ <div id="patronConsentWrap" class="hidden">
+ <label class="flex items-start gap-2.5 px-1 cursor-pointer">
+ <input id="patronConsentPrivacy" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-stone-300 text-sindoor-700 focus:ring-sindoor-700" />
+ <span class="text-[11px] text-stone-600 leading-snug">I agree that Sri Bhagyalakshmi Textiles may store my name, phone, email and addresses to manage my account, bag and wishlist.</span>
+ </label>
+ </div>
+ <div id="patronUpdatesWrap" class="hidden">
+ <label class="flex items-start gap-2.5 px-1 cursor-pointer">
+ <input id="patronConsentUpdates" type="checkbox" class="mt-0.5 w-4 h-4 rounded border-stone-300 text-sindoor-700 focus:ring-sindoor-700" />
+ <span class="text-[11px] text-stone-600 leading-snug">Send me <strong>new stock &amp; collection updates</strong> on WhatsApp / email. I can opt out anytime.</span>
+ </label>
+ </div>
+ <button id="patronAuthSubmit" type="submit" class="w-full py-3 rounded-full bg-sindoor-700 hover:bg-sindoor-800 text-white font-semibold text-sm shadow-md transition">Sign in</button>
+ </form>
+ <p class="mt-3 text-center text-xs text-stone-600"><span id="patronAuthSwitchText">New here?</span> <button type="button" id="patronAuthSwitch" data-on-click="togglePatronAuthMode" class="font-semibold text-sindoor-700 hover:underline">Create an account</button></p>
+ <p class="mt-2 text-center text-[11px] text-stone-500">Forgot your password? Message us on WhatsApp and we will reset it for you.</p>
+ </div>
+
+ <div id="accountSignedInView" class="hidden">
+ <div class="flex items-center gap-3 pb-4 border-b border-stone-200">
+ <div id="patronAvatarInitials" class="w-12 h-12 rounded-full bg-sindoor-800 text-zari-300 font-serif font-bold text-xl flex items-center justify-center border border-zari-400">
+ MS
+ </div>
+ <div>
+ <h3 id="patronProfileName" class="font-serif text-2xl font-bold text-stone-900">Patron Name</h3>
+ <p id="patronProfileMeta" class="text-xs text-stone-500">patron@example.com • Google OAuth</p>
+ </div>
+ </div>
+
+ <div class="mt-5">
+ <h4 class="text-xs font-mono uppercase tracking-wider text-stone-500 font-semibold mb-2">Saved Delivery Addresses</h4>
+ <div id="savedAddressesList" class="space-y-2 max-h-40 overflow-y-auto mb-3"></div>
+ <div class="flex gap-2">
+ <input id="newAddressField" type="text" placeholder="Add new house/street, city, PIN..." class="flex-1 px-3 py-2 rounded-xl bg-white border border-stone-300 text-xs focus:outline-none focus:border-sindoor-700" />
+ <button data-on-click="addSavedAddress" class="px-3.5 py-2 rounded-xl bg-stone-900 text-white text-xs font-semibold hover:bg-sindoor-700 transition">Save</button>
+ </div>
+ </div>
+
+ <div class="mt-6 pt-4 border-t border-stone-200 flex items-center justify-between">
+ <button data-on-click="signOutPatron" class="text-xs font-semibold text-sindoor-700 hover:underline">Sign Out</button>
+ <button data-on-click="closeAccountModal" class="px-5 py-2 rounded-full bg-stone-900 text-white text-xs font-semibold">Done</button>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <div id="adminPortalOverlay" class="fixed inset-0 z-[98] hidden bg-[#FAF7F0] text-black overflow-y-auto">
+ <div id="adminPinGate" class="min-h-screen flex items-center justify-center p-4">
+ <div class="w-full max-w-md rounded-[28px] bg-white border border-black/10 p-8 shadow-editorial">
+ <div class="flex items-center gap-3 mb-6">
+ <div class="w-12 h-12 rounded-full bg-white border border-black/10 flex items-center justify-center shadow-xs">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1"/><circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2"/><path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C"/><text x="24.2" y="28.6" text-anchor="middle" fill="#000" style="font-family:Georgia,serif;font-weight:700;font-size:14.5px">SBT</text><path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none"/></svg>
+ </div>
+ <div>
+ <p class="font-serif text-lg font-bold uppercase tracking-[0.14em]">Sri Bhagyalakshmi</p>
+ <p class="text-[10px] font-mono uppercase tracking-[0.28em] text-neutral-500">Guild Console Login</p>
+ </div>
+ </div>
+
+ <h2 class="font-serif text-3xl font-bold text-black">Admin Sign In</h2>
+ <p class="text-sm text-neutral-600 mt-1">Password + MFA required every session.</p>
+
+ <form id="adminPasswordForm" data-on-submit="verifyAdminLogin" data-args-submit='[{"$":"event"}]' class="mt-6 space-y-4">
+ <div>
+ <label for="adminPasswordInput" class="block text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Administrator password</label>
+ <input id="adminPasswordInput" type="password" autocomplete="current-password" required placeholder="Enter admin password" class="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-black/10 text-black focus:outline-none focus:border-black" />
+ </div>
+ <p class="text-[11px] text-neutral-500">Your password is verified by the backend. No demo credentials are accepted in the browser.</p>
+ <button id="adminPasswordSubmit" type="submit" class="w-full py-3.5 rounded-full bg-black hover:bg-neutral-900 text-white font-semibold text-sm transition">Continue securely →</button>
+ </form>
+
+ <form id="adminMfaChallengeForm" data-on-submit="verifyAdminSecondFactor" data-args-submit='[{"$":"event"}]' class="hidden mt-6 space-y-4">
+ <div class="flex items-center gap-2 text-emerald-800 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Password verified · second factor required</div>
+ <div>
+ <label for="adminMfaInput" class="block text-xs font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Authenticator or recovery code</label>
+ <input id="adminMfaInput" type="text" inputmode="text" autocomplete="one-time-code" maxlength="16" required placeholder="6-digit code" class="w-full px-4 py-3 rounded-2xl bg-neutral-50 border border-black/10 text-black font-mono tracking-[0.2em] text-center focus:outline-none focus:border-black" />
+ <p class="text-[11px] text-neutral-500 mt-1.5">Use the current code from your authenticator app, or one unused recovery code.</p>
+ </div>
+ <button id="adminMfaSubmit" type="submit" class="w-full py-3.5 rounded-full bg-black hover:bg-neutral-900 text-white font-semibold text-sm transition">Verify and sign in →</button>
+ <button type="button" data-on-click="cancelAdminMfaChallenge" class="w-full text-center text-xs text-neutral-500 hover:text-black">← Back to password</button>
+ </form>
+ <p id="adminLoginError" role="alert" aria-live="polite" class="hidden mt-4 rounded-xl bg-red-50 border border-red-200 px-3 py-2 text-xs text-red-800"></p>
+ <button data-on-click="closeAdminPortal" class="mt-4 w-full text-center text-xs text-neutral-500 hover:text-black">← Return to Storefront</button>
+ </div>
+ </div>
+
+ <!-- DASHBOARD (light UI matching storefront) -->
+ <div id="adminDashboardContent" class="hidden min-h-screen">
+ <!-- Top bar -->
+ <div class="sticky top-0 z-20 px-3 sm:px-6 pt-3 pb-2">
+ <nav class="max-w-[1320px] mx-auto flex items-center justify-between gap-3 px-4 sm:px-5 py-2.5 rounded-full glass-bar">
+ <div class="flex items-center gap-3">
+ <div class="w-10 h-10 rounded-full bg-white border border-black/10 flex items-center justify-center">
+ <svg class="w-full h-full" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="21.5" fill="#FFFFFF" stroke="#B58922" stroke-width="2.1"/><circle cx="24" cy="24" r="17.8" stroke="#7D171C" stroke-width="1.05" stroke-dasharray="1.8 2.2"/><path d="M24 9.4C22.75 11.3 22.75 13.3 24 14.7C25.25 13.3 25.25 11.3 24 9.4Z" fill="#7D171C"/><text x="24.2" y="28.6" text-anchor="middle" fill="#000" style="font-family:Georgia,serif;font-weight:700;font-size:14.5px">SBT</text><path d="M18.2 34.3Q24 32.8 29.8 34.3" stroke="#B58922" stroke-width="1.35" stroke-linecap="round" fill="none"/></svg>
+ </div>
+ <div class="leading-none">
+ <span class="block font-serif text-[13px] sm:text-[15px] font-bold uppercase tracking-[0.16em]">Guild Console</span>
+ <span class="block font-sans text-[8px] sm:text-[9px] font-medium uppercase tracking-[0.24em] text-neutral-600 mt-1">Admin · MFA Protected</span>
+ </div>
+ </div>
+ <div class="flex items-center gap-2">
+ <button data-on-click="resetStoreDefaults" class="hidden sm:inline-flex px-3.5 py-2 rounded-full bg-white hover:bg-neutral-50 text-xs font-medium border border-black/10">Reset Catalog</button>
+ <button data-on-click="closeAdminPortal" class="px-4 py-2 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold">Exit Admin ✕</button>
+ </div>
+ </nav>
+ </div>
+
+ <div class="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+ <div>
+ <span class="text-xs font-mono uppercase tracking-[0.22em] text-sindoor-700 font-semibold">Inventory & Collections</span>
+ <h1 class="font-serif text-3xl sm:text-4xl font-bold text-black mt-1">Inventory Manager</h1>
+ </div>
+
+ <section id="adminSecurityPanel" class="rounded-[24px] bg-white border border-black/10 shadow-glass p-5 sm:p-6 space-y-4">
+ <div class="flex flex-wrap items-start justify-between gap-3">
+ <div>
+ <p class="text-[10px] font-mono uppercase tracking-[0.22em] text-sindoor-700 font-semibold">Account protection</p>
+ <h2 class="font-serif text-2xl font-bold text-black mt-1">Administrator security</h2>
+ <p class="text-sm text-neutral-600 mt-1">Protect admin sign-in with a time-based authenticator code (TOTP).</p>
+ </div>
+ <span id="adminMfaStatusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">Checking status…</span>
+ </div>
+ <div id="adminMfaSummary" class="text-sm text-neutral-600">Checking backend MFA configuration.</div>
+ <div id="adminMfaSetupArea" class="hidden border-t border-stone-200 pt-4 space-y-3">
+ <h3 class="font-semibold text-black">Set up your authenticator</h3>
+ <button id="adminMfaStartButton" type="button" data-on-click="beginAdminMfaSetup" class="px-4 py-2.5 rounded-full bg-black text-white text-xs font-semibold">Generate authenticator setup key</button>
+ <div id="adminMfaSetupDetails" class="hidden space-y-3">
+ <ol class="list-decimal pl-5 text-xs text-neutral-600 space-y-1">
+ <li>Open Google Authenticator, Microsoft Authenticator, 2FAS or another RFC 6238 app.</li>
+ <li>Add an account manually using the secret below. Keep this secret private.</li>
+ <li>Enter the current six-digit code to verify and enable MFA.</li>
+ </ol>
+ <div class="rounded-xl bg-stone-50 border border-stone-200 p-3">
+ <p class="text-[10px] uppercase tracking-wider text-neutral-500 mb-1">Manual setup key</p>
+ <code id="adminMfaSecret" class="block break-all text-sm font-mono font-semibold text-sindoor-800 select-all"></code>
+ <button type="button" data-on-click="copyAdminMfaSecret" class="mt-2 text-xs font-semibold text-sindoor-700 hover:underline">Copy setup key</button>
+ </div>
+ <form data-on-submit="enableAdminMfa" data-args-submit='[{"$":"event"}]' class="flex flex-col sm:flex-row gap-2">
+ <input id="adminMfaSetupCode" required inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit verification code" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-neutral-50 border border-black/10 text-sm font-mono tracking-[0.2em]" />
+ <button type="submit" class="px-5 py-3 rounded-full bg-black text-white text-xs font-semibold">Verify & enable MFA</button>
+ </form>
+ </div>
+ </div>
+ <div id="adminMfaBackupArea" class="hidden border-t border-stone-200 pt-4 space-y-3">
+ <div class="rounded-xl bg-amber-50 border border-amber-200 p-3">
+ <p class="text-sm font-semibold text-amber-950">Save these recovery codes now</p>
+ <p class="text-xs text-amber-900 mt-1">Each code works once. They are shown only at enrollment and cannot be retrieved later.</p>
+ </div>
+ <div id="adminMfaBackupCodes" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+ <button type="button" data-on-click="copyAdminMfaBackupCodes" class="px-4 py-2 rounded-full border border-black/15 text-xs font-semibold">Copy recovery codes</button>
+ <button type="button" data-on-click="dismissAdminMfaBackupCodes" class="px-4 py-2 rounded-full bg-black text-white text-xs font-semibold">I have saved them</button>
+ </div>
+ <div id="adminMfaDisableArea" class="hidden border-t border-stone-200 pt-4 space-y-3">
+ <p class="text-xs text-neutral-600">To turn MFA off, confirm your administrator password and a current authenticator code or unused recovery code.</p>
+ <form data-on-submit="disableAdminMfa" data-args-submit='[{"$":"event"}]' class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+ <input id="adminMfaDisablePassword" type="password" autocomplete="current-password" required placeholder="Admin password" class="px-3 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm" />
+ <input id="adminMfaDisableCode" type="text" autocomplete="one-time-code" required placeholder="Authenticator / recovery code" class="px-3 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm font-mono" />
+ <button type="submit" class="px-4 py-2.5 rounded-full border border-red-300 text-red-800 text-xs font-semibold hover:bg-red-50">Disable MFA</button>
+ </form>
+ </div>
+ <p id="adminMfaMessage" role="status" aria-live="polite" class="hidden text-xs rounded-xl px-3 py-2"></p>
+ </section>
+
+ <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+ <!-- Left: Add saree + collections -->
+ <div class="xl:col-span-7 space-y-6">
+ <!-- Create Collection -->
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6">
+ <h2 class="font-serif text-xl font-bold text-black mb-3">+ Create New Collection</h2>
+ <form data-on-submit="adminAddCollection" data-args-submit='[{"$":"event"}]' class="flex flex-col sm:flex-row gap-3">
+ <input id="admNewCollection" required placeholder="e.g. Kanchipuram Pattu, Soft Silk, Bridal" class="flex-1 px-4 py-2.5 rounded-full bg-neutral-50 border border-black/10 text-sm focus:outline-none focus:border-black" />
+ <button type="submit" class="px-5 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold whitespace-nowrap">Add Collection</button>
+ </form>
+ <div id="adminCollectionsList" class="flex flex-wrap gap-2 mt-4"></div>
+ </div>
+
+ <!-- Add Saree -->
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6">
+ <h2 class="font-serif text-xl font-bold text-black mb-4">+ Add New Saree</h2>
+ <form data-on-submit="adminAddSaree" data-args-submit='[{"$":"event"}]' class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+ <input id="admTitle" required placeholder="Saree Name" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black" />
+ <select id="admCluster" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black"></select>
+ <input id="admPrice" type="number" required placeholder="Price in INR" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black" />
+ <input id="admSareeId" required placeholder="Saree ID (e.g. SBT-KC-2026-889)" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black" />
+ <input id="admWeave" placeholder="Yarn & Weave" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black sm:col-span-2" />
+
+ <!-- Colour variants: same design, multiple colours + per-colour photos -->
+ <div class="sm:col-span-2 rounded-2xl border border-black/10 bg-neutral-50/80 p-3.5 space-y-3">
+ <div class="flex items-start justify-between gap-3">
+ <div>
+ <p class="text-[10px] font-mono uppercase tracking-wider text-sindoor-700 font-semibold">Colour variants + photos</p>
+ <p class="text-[11px] text-neutral-500 mt-0.5">Add each colour of this design. Upload photos <strong>for that colour</strong> so the product page switches pictures when the customer taps a colour.</p>
+ </div>
+ <button type="button" data-on-click="adminAddColourVariant" class="shrink-0 px-3 py-1.5 rounded-full bg-black text-white text-[11px] font-semibold hover:bg-neutral-800">+ Add colour</button>
+ </div>
+ <div id="admColourVariants" class="space-y-3"></div>
+ <div class="flex flex-wrap gap-1.5 pt-1" id="admColourPresets">
+ <span class="text-[10px] text-neutral-400 self-center mr-1">Quick name:</span>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Deep Maroon","#5C0F13"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Deep Maroon</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Sindoor Crimson","#8E1B20"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Sindoor</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Haldi Gold","#D4A838"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Haldi Gold</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Mayil Emerald","#14533C"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Emerald</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Rani Rose","#A61C4C"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Rani Rose</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Ivory","#F5F0E6"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Ivory</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Navy","#1B2A4A"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Navy</button>
+ <button type="button" data-on-click="adminPresetColour" data-args-click='["Black","#1A1A1A"]' class="px-2 py-0.5 rounded-full text-[10px] border border-black/10 bg-white hover:border-black">Black</button>
+ </div>
+ </div>
+
+ <input id="admLength" placeholder="Length &amp; Width e.g. 6.25 Meters (Incl. 0.8m Contrast Blouse)" class="px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black sm:col-span-2" />
+
+ <!-- Fallback / shared images (used when a colour has no photos of its own) -->
+ <div class="sm:col-span-2 rounded-2xl border border-dashed border-black/15 bg-white p-3.5 space-y-2">
+ <p class="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Shared / fallback photos <span class="normal-case tracking-normal text-neutral-400">(optional — used if a colour has no photos)</span></p>
+ <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+ <div>
+ <label class="block text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Upload images</label>
+ <input id="admImageFile" type="file" accept="image/*" multiple data-on-change="previewAdminImages" data-args-change='[{"$":"event"}]' class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-black file:text-white file:text-xs file:font-semibold file:cursor-pointer" />
+ </div>
+ <div>
+ <label class="block text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1.5">Add image URL</label>
+ <div class="flex gap-2">
+ <input id="admImage" placeholder="https://..." class="flex-1 px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black" />
+ <button type="button" data-on-click="adminAddImageUrl" class="px-3 py-2 rounded-full bg-neutral-900 text-white text-xs font-semibold">Add</button>
+ </div>
+ </div>
+ </div>
+ <div id="admImagePreviewWrap" class="hidden">
+ <p class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-2">Fallback gallery (first = cover)</p>
+ <div id="admImagePreviewList" class="flex flex-wrap gap-2"></div>
+ </div>
+ </div>
+
+ <label class="sm:col-span-2 flex items-center gap-2.5 px-1 py-1 cursor-pointer">
+ <input id="admFeatured" type="checkbox" checked class="w-4 h-4 rounded border-black/20 text-sindoor-700 focus:ring-sindoor-700" />
+ <span class="text-sm font-medium text-black">Show on revolving ring</span>
+ <span class="text-xs text-neutral-500">(uncheck to keep only in catalog)</span>
+ </label>
+
+ <textarea id="admNotes" rows="2" placeholder="Artisan notes (optional)" class="sm:col-span-2 px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 focus:outline-none focus:border-black"></textarea>
+ <button type="submit" class="sm:col-span-2 py-3 rounded-full bg-black hover:bg-neutral-900 text-white font-semibold text-sm transition">
+ Publish Saree to Storefront
+ </button>
+ </form>
+ </div>
+ </div>
+
+ <!-- Right column -->
+ <div class="xl:col-span-5 space-y-6">
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6 space-y-5">
+ <div>
+ <h2 class="font-serif text-xl font-bold text-black mb-2">WhatsApp join link</h2>
+ <p class="text-xs text-neutral-500 mb-3">Paste the WhatsApp group invite link or direct WhatsApp link. Customers will see this link on the storefront and can join/open it.</p>
+ <div class="flex flex-col sm:flex-row gap-2">
+ <input id="admWhatsappInput" type="url" class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 font-mono text-sm focus:outline-none focus:border-black" placeholder="https://chat.whatsapp.com/… or https://wa.me/…" />
+ <button type="button" data-on-click="adminUpdateWhatsapp" class="px-4 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold">Save link</button>
+ </div>
+ <div class="mt-3 p-3 rounded-xl bg-neutral-50 border border-black/5">
+ <p class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 mb-1">Live WhatsApp link preview</p>
+ <a id="admWhatsappLinkPreview" href="#" target="_blank" rel="noopener" class="text-sm font-mono text-[#128C7E] hover:underline break-all">Paste a link and save</a>
+ <button type="button" data-on-click="adminCopyWhatsappLink" class="mt-2 px-3 py-1 rounded-full border border-black/10 text-[11px] font-semibold hover:border-black">Copy link</button>
+ </div>
+ </div>
+ <div class="pt-4 border-t border-black/8">
+ <h2 class="font-serif text-lg font-bold text-black mb-1">Public contact email</h2>
+ <p class="text-xs text-neutral-500 mb-3">Shown on Reviews &amp; footer. Customers may email you here.</p>
+ <div class="flex gap-2">
+ <input id="admContactEmailInput" type="email" placeholder="hello@yourdomain.com" class="flex-1 px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm focus:outline-none focus:border-black" />
+ <button type="button" data-on-click="adminUpdateContactEmail" class="px-4 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold">Save</button>
+ </div>
+ </div>
+ <div class="pt-4 border-t border-black/8">
+ <h2 class="font-serif text-lg font-bold text-black mb-1">WhatsApp contact number</h2>
+ <p class="text-xs text-neutral-500 mb-3">Country code + number, digits only. Used for product, wholesale, and review enquiries.</p>
+ <div class="flex gap-2">
+ <input id="admWhatsappNumberInput" type="tel" inputmode="numeric" placeholder="919876543210" class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm font-mono focus:outline-none focus:border-black" />
+ <button type="button" data-on-click="adminUpdateWhatsappNumber" class="px-4 py-2.5 rounded-full bg-black hover:bg-neutral-900 text-white text-xs font-semibold">Save</button>
+ </div>
+ </div>
+ </div>
+
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6">
+ <h2 class="font-serif text-xl font-bold text-black mb-1">Registered Patrons</h2>
+ <p class="text-xs text-neutral-500 mb-3">Search by name, phone, or email.</p>
+ <input id="adminPatronSearch" type="search" placeholder="Search name, phone, or email…" data-on-input="filterAdminPatrons" class="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm focus:outline-none focus:border-black mb-3" />
+ <select id="adminUsersDropdown" data-on-change="showSelectedPatron" class="w-full px-4 py-2.5 rounded-xl bg-neutral-50 border border-black/10 text-sm focus:outline-none focus:border-black mb-3">
+ <option value="">Select a patron…</option>
+ </select>
+ <div id="adminSelectedPatron" class="text-sm text-neutral-700 min-h-[48px] p-3 rounded-xl bg-neutral-50 border border-black/5">
+ Choose a patron from the list to view details.
+ </div>
+ <p id="adminPatronCount" class="text-[11px] text-neutral-500 mt-2"></p>
+ </div>
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6">
+ <div class="flex items-start justify-between gap-3 mb-1">
+ <h2 class="font-serif text-xl font-bold text-black">Wholesale Enquiries</h2>
+ <button type="button" data-on-click="loadAdminEnquiries" class="px-3 py-1.5 rounded-full border border-black/15 text-[11px] font-semibold hover:bg-black hover:text-white transition">Refresh</button>
+ </div>
+ <p class="text-xs text-neutral-500 mb-3">Enquiries sent from the wholesale form. They are saved in the database.</p>
+ <div id="adminEnquiryList" class="space-y-2 max-h-[420px] overflow-y-auto text-sm text-neutral-600">Open the portal to load enquiries.</div>
+ <p id="adminEnquiryCount" class="text-[11px] text-neutral-500 mt-2"></p>
+ </div>
+ </div>
+ </div>
+
+ <!-- Catalog list -->
+ <div class="rounded-[24px] bg-white border border-black/10 shadow-glass p-6">
+ <h2 class="font-serif text-xl font-bold text-black mb-4">Active Catalog (<span id="adminCatalogCount">0</span>)</h2>
+ <div id="adminSareesList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+ </div>
+ </div>
+ </div>
+ </div>
+
+ <!-- 11. UNIFIED APPLICATION LOGIC -->
+ <script src="/js/default-catalogue.js" defer></script>
+ <script src="/js/app.js" defer></script>
+<script src="/js/actions.js" defer></script>
+
+<!-- Compact mobile customer navigation -->
+<nav id="sbtMobileNav" aria-label="Mobile customer navigation" class="md:hidden sbt-mobile-nav-pending" aria-hidden="true">
+  <button type="button" data-on-click="moreScrollTop" aria-label="Home">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1V10Z"/></svg><span>Home</span>
+  </button>
+  <button type="button" data-on-click="sbtScrollToId" data-args-click='["collections"]' aria-label="Shop collections">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Shop</span>
+  </button>
+  <button type="button" data-on-click="moreOpenSearch" aria-label="Search sarees">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><circle cx="10.8" cy="10.8" r="6.8"/><path stroke-linecap="round" d="m16 16 5 5"/></svg><span>Search</span>
+  </button>
+  <button type="button" data-on-click="moreOpenWishlist" aria-label="Saved favourites">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.8c0 5.2-8.8 10.1-8.8 10.1S3.2 14 3.2 8.8a4.6 4.6 0 0 1 8.8-1.7 4.6 4.6 0 0 1 8.8 1.7Z"/></svg><span>Saved</span>
+  </button>
+  <button type="button" data-on-click="moreOpenCart" aria-label="Shopping bag">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l1 13H4L5 8Zm4 0V6a3 3 0 0 1 6 0v2"/></svg><span>Bag</span>
+  </button>
+  <button type="button" data-on-click="toggleMobileMore" aria-label="More website features" aria-expanded="false" id="sbtMobileMoreButton">
+    <svg fill="none" viewBox="0 0 24 24" stroke-width="1.8"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span>
+  </button>
+</nav>
+<div id="sbtMobileMorePanel" role="dialog" aria-label="More website features">
+  <button type="button" class="sbt-mobile-back" data-on-click="closeMobileMore" aria-label="Back to shopping"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 18 9 12l6-6M9 12h12"/></svg><span>Back</span></button>
+  <div class="flex items-center justify-between px-2 pb-2 border-b border-black/10">
+    <span class="font-serif text-lg font-bold">Explore more</span>
+    <button type="button" data-on-click="closeMobileMore" aria-label="Close menu" class="!w-auto !py-2 !px-3 text-lg">×</button>
+  </div>
+  <a href="#featured-ring" data-on-click="sbtScrollToId" data-args-click='["featured-ring"]' data-prevent-click="1">✦ <span>Featured collection</span></a>
+  <a href="#reviews" data-on-click="sbtScrollToId" data-args-click='["reviews"]' data-prevent-click="1">☆ <span>Reviews & recommendations</span></a>
+  <a href="#wholesale" data-on-click="sbtScrollToId" data-args-click='["wholesale"]' data-prevent-click="1">▤ <span>Wholesale enquiries</span></a>
+  <a href="#contact" data-on-click="sbtScrollToId" data-args-click='["contact"]' data-prevent-click="1">⌖ <span>Contact & store details</span></a>
+  <button type="button" data-on-click="moreOpenAccount">♙ <span>My account / Sign in</span></button>
+</div>
+<script src="/js/mobile-nav.js" defer></script>
+
+<script src="/js/search-gesture.js" defer></script>
+</body>
 </html>
+
 

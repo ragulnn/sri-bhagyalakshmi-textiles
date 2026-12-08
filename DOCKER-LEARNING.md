@@ -2,7 +2,7 @@
 
 The repository is organized as three independent services. Each custom image has its own build context, package manifest, and Dockerfile. The root `compose.yaml` connects them.
 
-- `frontend/`: React + Vite build, served by Nginx on container port 80. Host port 8080 maps to it. Nginx forwards `/api/` and `/uploads/` to the backend.
+- `frontend/`: static storefront built with Node (Tailwind compile), served by Nginx on container port 8080. Host port 8080 maps to it. Nginx forwards `/api/` and `/uploads/` to the backend.
 - `backend/`: Node.js + Express API, connected to PostgreSQL using `DATABASE_URL`. Uploaded images and compatibility files are stored under `/data`.
 - `database`: the official `postgres:16` image. A custom database Dockerfile is not needed.
 
@@ -85,4 +85,4 @@ npm install
 npm run dev
 ```
 
-The frontend Vite dev server proxies `/api` and `/uploads` to `http://localhost:3000`. For local backend development, provide a reachable PostgreSQL `DATABASE_URL` and a strong `ADMIN_PASSWORD`.
+For local frontend work, run `cd frontend && npm ci && npm run build && npx serve -s dist -l 5173`; point `BACKEND_URL` at a running backend when serving through Nginx (the compose file does this for you). For local backend development, provide a reachable PostgreSQL `DATABASE_URL` and a strong `ADMIN_PASSWORD`.

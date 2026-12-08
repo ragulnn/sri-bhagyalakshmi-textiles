@@ -1,3 +1,32 @@
+# ---- Request-level maps (this file is included inside the http block) ----
+# Behind a TLS-terminating proxy this container only ever sees plain HTTP, so the protocol the visitor
+# really used comes from X-Forwarded-Proto. Pass that through instead of overwriting it with $scheme.
+map $http_x_forwarded_proto $fwd_proto {
+    default $http_x_forwarded_proto;
+    ""      $scheme;
+}
+# HSTS is only meaningful (and only allowed) on HTTPS responses.
+map $http_x_forwarded_proto $hsts {
+    default "";
+    https   "max-age=31536000; includeSubDomains";
+}
+# FORCE_HTTPS=true redirects visitors who arrived over plain HTTP. Health checks send no
+# X-Forwarded-Proto, so they are never redirected.
+map "$http_x_forwarded_proto:${FORCE_HTTPS}" $redirect_to_https {
+    default     0;
+    "http:true" 1;
+}
+
+# Content-Security-Policy. With CSP_REPORT_ONLY=true the browser only REPORTS violations (see the console)
+# instead of blocking them: use it for the first rollout, then switch it off to enforce.
+map "${CSP_REPORT_ONLY}" $csp_enforced {
+    default "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://lh3.googleusercontent.com https://images.unsplash.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    "true"  "";
+}
+map "${CSP_REPORT_ONLY}" $csp_report_only {
+    default "";
+    "true"  "default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://lh3.googleusercontent.com https://images.unsplash.com; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+}
 
 server {
     listen 8080;
@@ -6,13 +35,76 @@ server {
     root /usr/share/nginx/html;
     index index.html;
 
+    if ($redirect_to_https) {
+        return 308 https://$host$request_uri;
+    }
+
+    # ---- Security headers (server level only: an add_header inside a location would drop these) ----
+    # Scripts: this origin only. There are no inline scripts, no inline event handlers (script-src-attr 'none'),
+    # no eval, and no third-party script hosts: Tailwind is compiled at build time and Anime.js is self-hosted.
+    # style-src-attr 'unsafe-inline' remains only because the page uses style="" attributes; it cannot run code.
+    add_header Content-Security-Policy $csp_enforced always;
+    add_header Content-Security-Policy-Report-Only $csp_report_only always;
+    add_header Strict-Transport-Security $hsts always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()" always;
+    add_header Cross-Origin-Opener-Policy "same-origin" always;
+
+    # ---- Request limits and slow-client protection ----
+    client_max_body_size 1m;
+    client_header_timeout 10s;
+    client_body_timeout 15s;
+    send_timeout 20s;
+
+    # Never serve hidden files (.git, .env, ...)
+    location ~ /\. {
+        return 404;
+    }
+
+    # Large JSON: the catalogue editor (saved in the storefront table)
+    location = /api/admin/storefront {
+        client_max_body_size 2m;
+        proxy_pass ${BACKEND_URL}/api/admin/storefront;
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        proxy_ssl_server_name on;
+    }
+
+    location = /api/admin/store {
+        client_max_body_size 2m;
+        proxy_pass ${BACKEND_URL}/api/admin/store;
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        proxy_ssl_server_name on;
+    }
+
+    # Photo uploads (the backend enforces UPLOAD_MAX_MB, default 12)
+    location = /api/admin/upload {
+        client_max_body_size 13m;
+        proxy_pass ${BACKEND_URL}/api/admin/upload;
+        proxy_http_version 1.1;
+        proxy_set_header Host $proxy_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
+        proxy_ssl_server_name on;
+    }
+
     location /api/ {
         proxy_pass ${BACKEND_URL}/api/;
         proxy_http_version 1.1;
         proxy_set_header Host $proxy_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
         proxy_ssl_server_name on;
     }
 
@@ -22,11 +114,12 @@ server {
         proxy_set_header Host $proxy_host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Proto $fwd_proto;
         proxy_ssl_server_name on;
     }
 
     location / {
+        limit_except GET HEAD { deny all; }
         try_files $uri $uri/ /index.html;
     }
 }

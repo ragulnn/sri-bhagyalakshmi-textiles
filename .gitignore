@@ -12,3 +12,9 @@ coverage/
 
 # Root-level shop runtime data and uploaded photos
 /data/
+
+# Local Kubernetes development secrets
+/k8s/local-secrets/
+
+/k8s/overlays/local/postgres-password
+/k8s/overlays/local/admin-password

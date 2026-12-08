@@ -1,20 +1,18 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
-import fs from "node:fs/promises";
-import os from "node:os";
-import path from "node:path";
 import type { Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { setupAuth } from "../auth.js";
+import { createTestDb, dbTest } from "./helpers/testdb.js";
 
 async function fixture() {
-  const dataDir = await fs.mkdtemp(path.join(os.tmpdir(), "textiles-auth-"));
+  const td = await createTestDb();
   const app = express();
   app.use(express.json());
 
   // Allow admin routes in tests. No production admin credentials are used.
-  setupAuth(app, dataDir, (_req, _res, next) => next());
+  setupAuth(app, td.db, (_req, _res, next) => next());
 
   const server: Server = await new Promise((resolve) => {
     const s = app.listen(0, "127.0.0.1", () => resolve(s));
@@ -49,10 +47,10 @@ async function fixture() {
     await new Promise<void>((resolve, reject) => {
       server.close((error) => error ? reject(error) : resolve());
     });
-    await fs.rm(dataDir, { recursive: true, force: true });
+    await td.dispose();
   }
 
-  return { request, close };
+  return { request, close, td };
 }
 
 async function register(f: Awaited<ReturnType<typeof fixture>>, phone = "9876543210") {
@@ -65,7 +63,7 @@ async function register(f: Awaited<ReturnType<typeof fixture>>, phone = "9876543
   });
 }
 
-test("registration creates a user and returns a session token", async (t) => {
+dbTest("registration creates a user and returns a session token", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -80,7 +78,7 @@ test("registration creates a user and returns a session token", async (t) => {
   assert.equal("pwSalt" in result.body.user, false);
 });
 
-test("registration rejects invalid input", async (t) => {
+dbTest("registration rejects invalid input", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -106,7 +104,7 @@ test("registration rejects invalid input", async (t) => {
   assert.equal(shortPassword.status, 400);
 });
 
-test("registration rejects duplicate phone numbers", async (t) => {
+dbTest("registration rejects duplicate phone numbers", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -116,7 +114,7 @@ test("registration rejects duplicate phone numbers", async (t) => {
   assert.equal(duplicate.status, 409);
 });
 
-test("login accepts valid credentials and rejects invalid credentials", async (t) => {
+dbTest("login accepts valid credentials and rejects invalid credentials", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -140,7 +138,7 @@ test("login accepts valid credentials and rejects invalid credentials", async (t
   assert.equal(login.body.user.phone, "9876543210");
 });
 
-test("profile route requires a valid session", async (t) => {
+dbTest("profile route requires a valid session", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -152,7 +150,7 @@ test("profile route requires a valid session", async (t) => {
   assert.equal(invalidToken.status, 401);
 });
 
-test("customer can update their profile and favourites", async (t) => {
+dbTest("customer can update their profile and favourites", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -187,7 +185,7 @@ test("customer can update their profile and favourites", async (t) => {
   assert.equal(invalidProfile.status, 400);
 });
 
-test("logout invalidates the session", async (t) => {
+dbTest("logout invalidates the session", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -209,7 +207,7 @@ test("logout invalidates the session", async (t) => {
   assert.equal(loggedOut.status, 401);
 });
 
-test("admin routes can list, reset, and delete customers", async (t) => {
+dbTest("admin routes can list, reset, and delete customers", async (t) => {
   const f = await fixture();
   t.after(() => f.close());
 
@@ -246,4 +244,43 @@ test("admin routes can list, reset, and delete customers", async (t) => {
 
   const missing = await f.request(`/api/admin/customers/${userId}`, "DELETE");
   assert.equal(missing.status, 404);
+});
+
+dbTest("saved addresses, the signed-in bag, consent and updates opt-in are kept per customer", async (t) => {
+  const f = await fixture();
+  t.after(() => f.close());
+
+  const a = await f.request("/api/auth/register", "POST", {
+    name: "Asha", phone: "9876543210", password: "StrongPass123", consentPrivacy: true, updatesOptIn: true
+  });
+  assert.equal(a.status, 200);
+  assert.equal(a.body.user.consentPrivacy, true);
+  assert.equal(a.body.user.updatesOptIn, true);
+  assert.deepEqual(a.body.user.addresses, []);
+  const b = await register(f, "9123456780");
+  assert.equal(b.body.user.consentPrivacy, false, "consent is recorded exactly as given");
+
+  const saved = await f.request("/api/me", "PUT", {
+    name: "Asha", email: "", address: "", addresses: ["12 Silk St", "  ", "9 Temple Rd", "12 Silk St"], updatesOptIn: false
+  }, a.body.token);
+  assert.equal(saved.status, 200);
+  assert.deepEqual(saved.body.user.addresses, ["12 Silk St", "9 Temple Rd"], "blanks and repeats dropped");
+  assert.equal(saved.body.user.address, "12 Silk St", "the first one is kept in the old single-address field");
+  assert.equal(saved.body.user.updatesOptIn, false);
+
+  const tooMany = await f.request("/api/me", "PUT", { name: "Asha", addresses: Array.from({ length: 11 }, (_, i) => "a" + i) }, a.body.token);
+  assert.equal(tooMany.status, 400);
+  const notText = await f.request("/api/me", "PUT", { name: "Asha", addresses: [{ x: 1 }] }, a.body.token);
+  assert.equal(notText.status, 400);
+
+  const bag = await f.request("/api/me/cart", "PUT", { items: [{ id: "sbt-1", colour: "Crimson", qty: 2 }] }, a.body.token);
+  assert.equal(bag.status, 200);
+  assert.deepEqual(bag.body.cart, [{ id: "sbt-1", colour: "Crimson", qty: 2 }]);
+  for (const items of [[{ id: "x", qty: 0 }], [{ id: "x", qty: 100 }], [{ id: "", qty: 1 }], [{ id: "x", qty: 1.5 }], "nope"]) {
+    assert.equal((await f.request("/api/me/cart", "PUT", { items }, a.body.token)).status, 400, JSON.stringify(items));
+  }
+  assert.equal((await f.request("/api/me/cart", "PUT", { items: [] })).status, 401, "needs a signed-in customer");
+
+  assert.deepEqual((await f.request("/api/me", "GET", undefined, a.body.token)).body.user.cart, [{ id: "sbt-1", colour: "Crimson", qty: 2 }]);
+  assert.deepEqual((await f.request("/api/me", "GET", undefined, b.body.token)).body.user.cart, [], "another customer's bag is untouched");
 });

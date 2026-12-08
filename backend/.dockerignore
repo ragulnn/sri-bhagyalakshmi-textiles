@@ -6,3 +6,11 @@ coverage/**
 .env
 .env.*
 !.env.example
+tests
+scripts/with-test-db.sh
+Dockerfile
+.dockerignore
+.git
+*.md
+*.pem
+*.key

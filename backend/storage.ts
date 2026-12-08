@@ -71,7 +71,8 @@ export function createImageStore(
       kind: 'local',
       async save(name, data) {
         if (!IMAGE_NAME.test(name)) throw new Error('Invalid image name');
-        await fs.promises.writeFile(path.join(uploadDir, name), data);
+        // 'wx' = never overwrite an existing file; owner and group may read, nobody else.
+        await fs.promises.writeFile(path.join(uploadDir, name), data, { flag: 'wx', mode: 0o640 });
       },
       async open(name) {
         if (!IMAGE_NAME.test(name)) return null;
